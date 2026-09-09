@@ -122,6 +122,20 @@
       const key = el.getAttribute('data-i18n-desc');
       if (t[key] !== undefined) el.setAttribute('data-modal-desc', t[key]);
     });
+    document.querySelectorAll('[data-modal-video-en]').forEach(card => {
+      const videoEn = card.getAttribute('data-modal-video-en');
+      const videoDefault = card.getAttribute('data-modal-video-default') || card.getAttribute('data-modal-video');
+      if (!card.getAttribute('data-modal-video-default')) {
+        card.setAttribute('data-modal-video-default', videoDefault);
+      }
+      const targetVideo = (lang === 'en' && videoEn) ? videoEn : card.getAttribute('data-modal-video-default');
+      card.setAttribute('data-modal-video', targetVideo);
+      
+      const videoEl = card.querySelector('video.project-screenshot');
+      if (videoEl && videoEl.getAttribute('src') !== targetVideo) {
+        videoEl.src = targetVideo;
+      }
+    });
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === lang);
     });
@@ -223,7 +237,8 @@
         liLink.style.display = 'none';
       }
 
-      // ── Image carousel ───────────────────────────────────────────
+      // ── Image / Video media ───────────────────────────────────────────
+      const videoSrc = d.modalVideo;
       const imgs = d.modalImgs
         ? d.modalImgs.split(',').map(s => s.trim()).filter(Boolean)
         : (d.modalImg ? [d.modalImg] : []);
@@ -237,7 +252,24 @@
       track.innerHTML  = '';
       dotsEl.innerHTML = '';
 
-      if (imgs.length > 0) {
+      if (videoSrc) {
+        placeholder.style.display = 'none';
+        const vid = document.createElement('video');
+        vid.src = videoSrc;
+        vid.controls = true;
+        vid.autoplay = true;
+        vid.muted = true;
+        vid.loop = true;
+        vid.playsInline = true;
+        vid.className = 'modal-carr-img active';
+        vid.style.objectFit = d.modalFit || 'contain';
+        vid.style.width = '100%';
+        vid.style.height = '100%';
+        track.appendChild(vid);
+        prevBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+        dotsEl.style.display = 'none';
+      } else if (imgs.length > 0) {
         placeholder.style.display = 'none';
         imgs.forEach((src, i) => {
           const img = document.createElement('img');
@@ -312,6 +344,8 @@
     function closeModalUI() {
       overlay.classList.remove('is-open');
       overlay.setAttribute('aria-hidden', 'true');
+      const vids = overlay.querySelectorAll('video');
+      vids.forEach(v => { v.pause(); v.currentTime = 0; });
     }
 
     function closeModal() {
@@ -445,6 +479,7 @@
         icon: d.modalIcon, 
         award: d.modalAward,
         desc: d.modalDesc, /* Added description */
+        video: d.modalVideo || '',
         img: imgs[0] || '', 
         tags: (d.modalTags || '').split(','), 
         realIdx: ((i % n) + n) % n 
@@ -456,7 +491,7 @@
       if (!d) { el.innerHTML = ''; return; }
       el.innerHTML =
         `<div class="spot-img">` +
-          (d.img ? `<img src="${d.img}" alt="${d.name}" loading="lazy">` : `<span class="spot-icon">${d.icon || ''}</span>`) +
+          (d.video ? `<video src="${d.video}" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;"></video>` : (d.img ? `<img src="${d.img}" alt="${d.name}" loading="lazy">` : `<span class="spot-icon">${d.icon || ''}</span>`)) +
           (d.award ? `<div class="spot-award">${d.award}</div>` : '') +
         `</div>` +
         `<div class="spot-info">` +
