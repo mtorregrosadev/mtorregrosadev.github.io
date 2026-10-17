@@ -61,7 +61,7 @@ mtorregrosa.is-a.dev/
     ├── NearHere.webp     — App screenshot
     ├── Dewi-Hack.webp    — Hackathon project screenshot
     ├── interhack-*.webp  — Ruta Damm / InterHack 2026 gallery
-    └── empreses/         — Company logos (Algorithmics, Mica, Som-hi)
+    └── empreses/         — Company logos (Folderly, Algorithmics, Mica, Som-hi)
 ```
 
 ---
