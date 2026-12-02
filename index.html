@@ -366,10 +366,10 @@
       <div class="projects-grid projects-featured">
 <article class="win-card project-win project-feature"
           data-modal-title="Rödinguer/"
-          data-modal-imgs="src/rodinguer-workshop.webp,src/rodinguer-render.webp,src/rodinguer-app.webp,src/rodinguer-cupra.webp,src/rodinguer-modes.webp,src/rodinguer-fleet.webp,src/rodinguer-viewer.webp"
+          data-modal-imgs="src/rodinguer-gh-vehicle.webp,src/rodinguer-gh-list.webp,src/rodinguer-gh-3d.webp,src/rodinguer-gh-modes.webp,src/rodinguer-gh-logo.webp"
           data-modal-name="Rödinguer"
-          data-modal-video="src/rodinguer-demo.mp4,src/rodinguer-render.mp4"
-          data-modal-poster="src/rodinguer-render.webp"
+          data-modal-video="src/rodinguer-demo.mp4"
+          data-modal-poster="src/rodinguer-demo-poster.webp"
           data-modal-desc="Built with my team at HackEPS 2026 for Rodi Motor Services. Rödinguer reads tyre markings, detects bodywork damage from a 360° video and reconstructs the vehicle in 3D with Gaussian splatting. We won the Solana implementation prize. The project records each inspection report’s hash on Solana devnet."
           data-i18n-desc="proj-rodinguer-desc"
           data-modal-tags="React,FastAPI,Gaussian Splatting,Solana"
@@ -382,7 +382,7 @@
           </div>
           <div class="project-award-banner" data-i18n="proj-rodinguer-award">🏆 Winner MLH — Rodi HackEPS 2026</div>
           <div class="project-img">
-            <img class="project-screenshot" loading="lazy" src="src/rodinguer-workshop.webp" alt="Rödinguer · Vehicle inspection dashboard" />
+            <img class="project-screenshot" loading="lazy" src="src/rodinguer-gh-vehicle.webp" alt="Rödinguer · Vehicle inspection dashboard" />
           </div>
           <div class="win-body">
             <h3 class="project-name">Rödinguer</h3>
@@ -485,6 +485,50 @@
       </div>
       <div class="projects-grid projects-products">
 <article class="win-card project-win"
+        data-modal-title="AlVolant/"
+        data-modal-icon="🚌"
+        data-modal-video="alvolant/videos/alvolant-presentacio-en.mp4"
+        data-modal-video-en="alvolant/videos/alvolant-presentacio-en.mp4"
+        data-modal-video-default="alvolant/videos/alvolant-presentacio.mp4"
+        data-modal-imgalt="AlVolant mobile app presentation video"
+        data-modal-imgs="src/alvolant-cover.webp,src/alvolant-home.webp,src/alvolant-map.webp,src/alvolant-routes.webp,src/alvolant-settings.webp"
+        data-modal-videos="alvolant/videos/01-cerca-m30-retrat.mp4,alvolant/videos/02-inici-servei-retrat.mp4,alvolant/videos/03-simulacio-m30-retrat.mp4,alvolant/videos/04-simulacio-m30-horitzontal.mp4,alvolant/videos/05-preferencies-retrat.mp4"
+        data-modal-youtube="4uqo32FLHzo"
+        data-modal-poster="src/alvolant-cover.webp"
+        data-modal-name="AlVolant"
+        data-modal-desc="iPhone-first companion for preparing and following bus services across Barcelona's integrated transport network. Combines live GTFS and traffic data, route setup and resilient navigation in an Expo/React Native app backed by FastAPI."
+        data-i18n-desc="proj-alvolant-desc"
+        data-modal-tags="React Native,FastAPI,GTFS"
+        data-modal-link="https://alvolant.me"
+        data-modal-linklabel="web"
+        data-modal-award="">
+        <div class="title-bar">
+          <div class="dots">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          </div>
+          <span class="title-text">AlVolant/</span>
+        </div>
+        <div class="project-img">
+          <video class="project-screenshot" src="alvolant/videos/alvolant-presentacio-en.mp4" poster="src/alvolant-cover.webp" autoplay loop muted playsinline style="display:block; object-fit:cover; width: calc(100% - 24px); height: calc(100% - 24px);"></video>
+          <div class="project-img-placeholder">
+            <span class="pip-icon">🚌</span>
+            <span class="pip-label">alvolant.mp4</span>
+          </div>
+        </div>
+        <div class="win-body">
+          <h3 class="project-name">AlVolant</h3>
+          <p class="project-desc" data-i18n="proj-alvolant-card">Live bus-service preparation and navigation with GTFS, traffic data and resilient realtime updates.</p>
+          <div class="tag-list">
+            <span class="tag">React Native</span><span class="tag">FastAPI</span><span class="tag">GTFS</span>
+          </div>
+          <div class="project-actions">
+            <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
+            <a href="https://alvolant.me" target="_blank" rel="noopener" class="project-link">→ web</a>
+            <a href="https://devpost.com/software/alvolant" target="_blank" rel="noopener" class="project-link project-devpost">Devpost ↗</a>
+          </div>
+        </div>
+      </article>
+<article class="win-card project-win"
           data-modal-title="MultiTarget/"
           data-modal-imgs="src/multitarget-home.webp,src/multitarget-calendar.webp,src/multitarget-grades.webp"
           data-modal-videos="src/multitarget-demo.mp4"
@@ -549,50 +593,6 @@
           </div>
         </article>
 
-<article class="win-card project-win"
-        data-modal-title="AlVolant/"
-        data-modal-icon="🚌"
-        data-modal-video="alvolant/videos/alvolant-presentacio-en.mp4"
-        data-modal-video-en="alvolant/videos/alvolant-presentacio-en.mp4"
-        data-modal-video-default="alvolant/videos/alvolant-presentacio.mp4"
-        data-modal-imgalt="AlVolant mobile app presentation video"
-        data-modal-imgs="src/alvolant-cover.webp,src/alvolant-home.webp,src/alvolant-map.webp,src/alvolant-routes.webp,src/alvolant-settings.webp"
-        data-modal-videos="alvolant/videos/01-cerca-m30-retrat.mp4,alvolant/videos/02-inici-servei-retrat.mp4,alvolant/videos/03-simulacio-m30-retrat.mp4,alvolant/videos/04-simulacio-m30-horitzontal.mp4,alvolant/videos/05-preferencies-retrat.mp4"
-        data-modal-youtube="4uqo32FLHzo"
-        data-modal-poster="src/alvolant-cover.webp"
-        data-modal-name="AlVolant"
-        data-modal-desc="iPhone-first companion for preparing and following bus services across Barcelona's integrated transport network. Combines live GTFS and traffic data, route setup and resilient navigation in an Expo/React Native app backed by FastAPI."
-        data-i18n-desc="proj-alvolant-desc"
-        data-modal-tags="React Native,FastAPI,GTFS"
-        data-modal-link="https://alvolant.me"
-        data-modal-linklabel="web"
-        data-modal-award="">
-        <div class="title-bar">
-          <div class="dots">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-          </div>
-          <span class="title-text">AlVolant/</span>
-        </div>
-        <div class="project-img">
-          <video class="project-screenshot" src="alvolant/videos/alvolant-presentacio-en.mp4" poster="src/alvolant-cover.webp" autoplay loop muted playsinline style="display:block; object-fit:cover; width: calc(100% - 24px); height: calc(100% - 24px);"></video>
-          <div class="project-img-placeholder">
-            <span class="pip-icon">🚌</span>
-            <span class="pip-label">alvolant.mp4</span>
-          </div>
-        </div>
-        <div class="win-body">
-          <h3 class="project-name">AlVolant</h3>
-          <p class="project-desc" data-i18n="proj-alvolant-card">Live bus-service preparation and navigation with GTFS, traffic data and resilient realtime updates.</p>
-          <div class="tag-list">
-            <span class="tag">React Native</span><span class="tag">FastAPI</span><span class="tag">GTFS</span>
-          </div>
-          <div class="project-actions">
-            <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
-            <a href="https://alvolant.me" target="_blank" rel="noopener" class="project-link">→ web</a>
-            <a href="https://devpost.com/software/alvolant" target="_blank" rel="noopener" class="project-link project-devpost">Devpost ↗</a>
-          </div>
-        </div>
-      </article>
       </div>
       <details class="projects-archive">
         <summary><span data-i18n="projects-more">More projects</span></summary>
