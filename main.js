@@ -14,7 +14,7 @@
       "hero-terminal": "> print('Ready for new challenges')",
       "about-toolbar-loc": "📍 Montgat, Catalonia", "about-toolbar-status": "💻 Open to opportunities",
       "about-role": "// Junior Developer · CS Student",
-      "about-bio": "Computer Engineering student at La Salle Campus Barcelona (2025–2029), passionate about building tech with real impact. I collaborate as a developer at Folderly, have worked on embedded systems at MICA ECO (C++ / ESP32), taught programming at Algorithmics, and won two hackathons. I enjoy projects that promote sustainability, efficiency, and social good — always learning, always shipping.",
+      "about-bio": "Computer Engineering student at La Salle Campus Barcelona (2025–2029), passionate about building tech with real impact. I collaborate as a developer at Folderly, have worked on embedded systems at MICA ECO (C++ / ESP32), taught programming at Algorithmics, and won awards at hackathons. I enjoy projects that promote sustainability, efficiency, and social good — always learning, always shipping.",
       "skills-lang-label": "Languages", "skills-lang-sort": "sorted by proficiency",
       "skills-cat-fw": "Frameworks & Libraries", "skills-cat-cloud": "Cloud & IoT",
       "skills-cat-tools": "Tools & OS", "skills-cat-certs": "Certifications",
@@ -40,6 +40,27 @@
       "proj-alvolant-card": "Live bus-service preparation and navigation with GTFS, traffic data and resilient realtime updates.",
       "proj-alvolant-desc": "iPhone-first companion for preparing and following bus services across Barcelona's integrated transport network. Combines live GTFS and traffic data, route setup and resilient navigation in an Expo/React Native app backed by FastAPI.",
       "proj-clawd-desc": "Dashboard to see how much Claude usage you have left in real time.",
+      "projects-more": "More projects",
+      "project-details": "Details",
+      "project-github": "GitHub ↗",
+      "project-website": "Website ↗",
+      "project-demo": "Open demo ↗",
+      "project-media-image": "Image",
+      "project-media-video": "Video",
+      "project-media-zoom": "Enlarge image",
+      "project-media-previous": "Previous media",
+      "project-media-next": "Next media",
+      "proj-rodinguer-award": "🏆 Winner MLH — Rodi HackEPS 2026",
+      "proj-rodinguer-watch": "Watch 3D render",
+      "proj-rodinguer-alt": "Rödinguer · 3D vehicle reconstruction",
+      "proj-rodinguer-card": "AI-assisted vehicle inspections for Rodi Motor Services, with 360° damage detection, 3D reconstruction and inspection certificates on Solana.",
+      "proj-rodinguer-desc": "Built with my team at HackEPS 2026 for Rodi Motor Services. Rödinguer reads tyre markings, detects bodywork damage from a 360° video and reconstructs the vehicle in 3D with Gaussian splatting. We won the Solana implementation prize. The project records each inspection report’s hash on Solana devnet.",
+      "proj-multitarget-alt": "MultiTarget dashboard with demo data",
+      "proj-multitarget-card": "Class schedules, deadlines, grades and an AI assistant in one app. Built with Jordi Portabella.",
+      "proj-multitarget-desc": "University companion I built with Jordi Portabella. The Flutter app brings class schedules, deadlines and grades together and syncs them with Moodle. Its AI assistant answers questions about your courses and can use tools exposed by a modular .NET desktop agent.",
+      "proj-aria-alt": "Aria’s interactive whiteboard with graphs and code",
+      "proj-aria-card": "A voice tutor that draws on an interactive whiteboard and uses your MultiTarget courses for context.",
+      "proj-aria-desc": "A voice tutor powered by Gemini Live. Aria can see a shared window and explain concepts on an interactive board with graphs, circuits and step-by-step code execution. It uses MultiTarget to bring your subjects, notes and calendar into the session.",
       "cert-english": "English B2.2"
     },
     es: {
@@ -51,7 +72,7 @@
       "hero-terminal": "> print('Ready for new challenges')",
       "about-toolbar-loc": "📍 Montgat, Cataluña", "about-toolbar-status": "💻 Abierto a oportunidades",
       "about-role": "// Junior Developer · Estudiante de CS",
-      "about-bio": "Estudiante de Ingeniería Informática en La Salle Campus Barcelona (2025–2029), apasionado por crear tecnología con impacto real. Colaboro como desarrollador en Folderly, he trabajado en sistemas embebidos en MICA ECO (C++ / ESP32), enseñado programación en Algorithmics y ganado dos hackathons. Me interesan proyectos que promueven la sostenibilidad, la eficiencia y el bien social — siempre aprendiendo, siempre construyendo.",
+      "about-bio": "Estudiante de Ingeniería Informática en La Salle Campus Barcelona (2025–2029), apasionado por crear tecnología con impacto real. Colaboro como desarrollador en Folderly, he trabajado en sistemas embebidos en MICA ECO (C++ / ESP32), enseñado programación en Algorithmics y ganado premios en hackathons. Me interesan proyectos que promueven la sostenibilidad, la eficiencia y el bien social — siempre aprendiendo, siempre construyendo.",
       "skills-lang-label": "Lenguajes", "skills-lang-sort": "ordenados por nivel",
       "skills-cat-fw": "Frameworks y Librerías", "skills-cat-cloud": "Cloud e IoT",
       "skills-cat-tools": "Herramientas y SO", "skills-cat-certs": "Certificaciones",
@@ -77,6 +98,27 @@
       "proj-alvolant-card": "Preparación y navegación de servicios de autobús con GTFS, tráfico y actualizaciones resilientes en tiempo real.",
       "proj-alvolant-desc": "Aplicación para iPhone que permite preparar y seguir servicios de autobús en la red de transporte integrada de Barcelona. Combina datos GTFS y de tráfico en directo, configuración de rutas y navegación resiliente mediante Expo/React Native y un BFF FastAPI.",
       "proj-clawd-desc": "Dashboard para ver cuánto uso de Claude te queda en tiempo real.",
+      "projects-more": "Más proyectos",
+      "project-details": "Detalles",
+      "project-github": "GitHub ↗",
+      "project-website": "Web ↗",
+      "project-demo": "Abrir demo ↗",
+      "project-media-image": "Imagen",
+      "project-media-video": "Vídeo",
+      "project-media-zoom": "Ampliar imagen",
+      "project-media-previous": "Elemento anterior",
+      "project-media-next": "Elemento siguiente",
+      "proj-rodinguer-award": "🏆 Winner MLH — Rodi HackEPS 2026",
+      "proj-rodinguer-watch": "Ver render 3D",
+      "proj-rodinguer-alt": "Rödinguer · Reconstrucción 3D del vehículo",
+      "proj-rodinguer-card": "Inspección de vehículos con IA para Rodi Motor Services, con detección de daños en 360°, reconstrucción 3D y certificados de inspección en Solana.",
+      "proj-rodinguer-desc": "Proyecto que desarrollé con mi equipo en la HackEPS 2026 para Rodi Motor Services. Rödinguer lee los códigos de los neumáticos, detecta daños en la carrocería a partir de un vídeo 360° y reconstruye el vehículo en 3D con Gaussian splatting. Ganamos el premio a la implementación de Solana. El proyecto registra el hash de cada informe de inspección en la red de pruebas de Solana.",
+      "proj-multitarget-alt": "Panel de MultiTarget con datos de demostración",
+      "proj-multitarget-card": "Horarios, entregas, notas y un asistente de IA en una sola aplicación. Desarrollada con Jordi Portabella.",
+      "proj-multitarget-desc": "Asistente universitario que desarrollé con Jordi Portabella. La app Flutter reúne horarios, entregas y notas y los sincroniza con Moodle. Su asistente de IA responde preguntas sobre las asignaturas y puede usar herramientas de un agente de escritorio modular en .NET.",
+      "proj-aria-alt": "Pizarra interactiva de Aria con gráficas y código",
+      "proj-aria-card": "Tutora por voz que dibuja en una pizarra interactiva y usa tus asignaturas de MultiTarget como contexto.",
+      "proj-aria-desc": "Tutora por voz con Gemini Live. Aria puede ver una ventana compartida y explicar conceptos en una pizarra interactiva con gráficas, circuitos y ejecución de código paso a paso. Se conecta con MultiTarget para incorporar tus asignaturas, apuntes y calendario a la sesión.",
       "cert-english": "Inglés B2.2"
     },
     ca: {
@@ -88,7 +130,7 @@
       "hero-terminal": "> print('Ready for new challenges')",
       "about-toolbar-loc": "📍 Montgat, Catalunya", "about-toolbar-status": "💻 Obert a oportunitats",
       "about-role": "// Junior Developer · Estudiant de CS",
-      "about-bio": "Estudiant d'Enginyeria Informàtica a La Salle Campus Barcelona (2025–2029), apassionat per crear tecnologia amb impacte real. Col·laboro com a desenvolupador a Folderly, he treballat en sistemes encastats a MICA ECO (C++ / ESP32), ensenyat programació a Algorithmics i guanyat dos hackathons. M'agraden els projectes que promouen la sostenibilitat, l'eficiència i el bé social — sempre aprenent, sempre construint.",
+      "about-bio": "Estudiant d'Enginyeria Informàtica a La Salle Campus Barcelona (2025–2029), apassionat per crear tecnologia amb impacte real. Col·laboro com a desenvolupador a Folderly, he treballat en sistemes encastats a MICA ECO (C++ / ESP32), ensenyat programació a Algorithmics i guanyat premis en hackatons. M'agraden els projectes que promouen la sostenibilitat, l'eficiència i el bé social — sempre aprenent, sempre construint.",
       "skills-lang-label": "Llenguatges", "skills-lang-sort": "ordenats per nivell",
       "skills-cat-fw": "Frameworks i Llibreries", "skills-cat-cloud": "Cloud i IoT",
       "skills-cat-tools": "Eines i SO", "skills-cat-certs": "Certificacions",
@@ -114,6 +156,27 @@
       "proj-alvolant-card": "Preparació i navegació de serveis d’autobús amb GTFS, trànsit i actualitzacions resilients en temps real.",
       "proj-alvolant-desc": "Aplicació per a iPhone que permet preparar i seguir serveis d’autobús a la xarxa integrada de transport de Barcelona. Combina dades GTFS i de trànsit en directe, configuració de rutes i navegació resilient mitjançant Expo/React Native i un BFF FastAPI.",
       "proj-clawd-desc": "Dashboard per veure quant ús de Claude et queda en temps real.",
+      "projects-more": "Més projectes",
+      "project-details": "Detalls",
+      "project-github": "GitHub ↗",
+      "project-website": "Web ↗",
+      "project-demo": "Obre la demo ↗",
+      "project-media-image": "Imatge",
+      "project-media-video": "Vídeo",
+      "project-media-zoom": "Amplia la imatge",
+      "project-media-previous": "Element anterior",
+      "project-media-next": "Element següent",
+      "proj-rodinguer-award": "🏆 Winner MLH — Rodi HackEPS 2026",
+      "proj-rodinguer-watch": "Mira el render 3D",
+      "proj-rodinguer-alt": "Rödinguer · Reconstrucció 3D del vehicle",
+      "proj-rodinguer-card": "Inspecció de vehicles amb IA per a Rodi Motor Services, amb detecció de danys en 360°, reconstrucció 3D i certificats d’inspecció a Solana.",
+      "proj-rodinguer-desc": "Projecte que vam desenvolupar en equip a la HackEPS 2026 per a Rodi Motor Services. Rödinguer llegeix els codis dels pneumàtics, detecta danys a la carrosseria a partir d’un vídeo de 360° i reconstrueix el vehicle en 3D amb Gaussian splatting. Vam guanyar el premi a la implementació de Solana. El projecte registra el hash de cada informe d’inspecció a la xarxa de proves de Solana.",
+      "proj-multitarget-alt": "Tauler de MultiTarget amb dades de demostració",
+      "proj-multitarget-card": "Horaris, entregues, notes i un assistent d’IA en una sola aplicació. Desenvolupada amb Jordi Portabella.",
+      "proj-multitarget-desc": "Assistent universitari que vaig desenvolupar amb Jordi Portabella. L’app Flutter agrupa horaris, entregues i notes i els sincronitza amb Moodle. L’assistent d’IA respon preguntes sobre les assignatures i pot fer servir eines d’un agent d’escriptori modular en .NET.",
+      "proj-aria-alt": "Pissarra interactiva d’Aria amb gràfics i codi",
+      "proj-aria-card": "Tutora per veu que dibuixa en una pissarra interactiva i fa servir les teves assignatures de MultiTarget com a context.",
+      "proj-aria-desc": "Tutora per veu amb Gemini Live. Aria pot veure una finestra compartida i explicar conceptes en una pissarra interactiva amb gràfics, circuits i execució de codi pas a pas. Es connecta amb MultiTarget per incorporar les teves assignatures, apunts i calendari a la sessió.",
       "cert-english": "Anglès B2.2"
     }
   };
@@ -133,6 +196,9 @@
     document.querySelectorAll('[data-i18n-desc]').forEach(el => {
       const key = el.getAttribute('data-i18n-desc');
       if (t[key] !== undefined) el.setAttribute('data-modal-desc', t[key]);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      if (t[el.dataset.i18nAlt] !== undefined) el.alt = t[el.dataset.i18nAlt];
     });
     document.querySelectorAll('[data-modal-video-en]').forEach(card => {
       const videoEn = card.getAttribute('data-modal-video-en');
@@ -214,8 +280,124 @@
     const overlay   = document.getElementById('proj-modal');
     const closeBtn  = document.getElementById('modal-close');
     if (!overlay) return;
+    let activeCard;
+
+    const track = document.getElementById('modal-carr-track');
+    const thumbnails = document.getElementById('modal-carr-thumbs');
+    const controls = document.getElementById('modal-carr-controls');
+    const previous = document.getElementById('modal-carr-prev');
+    const next = document.getElementById('modal-carr-next');
+    const placeholder = document.getElementById('modal-placeholder');
+
+    function clearMedia() {
+      track.querySelector('video')?.pause();
+      track.replaceChildren();
+    }
+
+    function openGallery(card) {
+      const d = card.dataset;
+      const t = T[_currentLang] || T.en;
+      const sources = value => (value || '').split(',').map(src => src.trim()).filter(Boolean);
+      const media = [
+        ...sources(d.modalVideo).map(src => ({ type: 'video', src })),
+        ...sources(d.modalImgs || d.modalImg).map(src => ({ type: 'image', src })),
+        ...sources(d.modalVideos).map(src => ({ type: 'video', src })),
+        ...sources(d.modalYoutube).map(src => ({ type: 'youtube', src }))
+      ];
+      const cover = card.querySelector('img.project-screenshot');
+      const poster = d.modalPoster || cover?.getAttribute('src');
+
+      clearMedia();
+      thumbnails.replaceChildren();
+      placeholder.hidden = media.length > 0;
+      controls.hidden = media.length < 2;
+      if (!media.length) return;
+
+      let current = 0;
+      const buttons = media.length > 1 ? media.map(({ type, src }, index) => {
+        const button = document.createElement('button');
+        const label = type === 'image' ? t['project-media-image'] : t['project-media-video'];
+        button.type = 'button';
+        button.className = 'modal-carr-thumb';
+        button.setAttribute('aria-label', `${label} ${index + 1} / ${media.length}`);
+        button.title = button.getAttribute('aria-label');
+        if (type === 'image' || poster) {
+          const preview = new Image();
+          preview.src = type === 'image' ? src : poster;
+          preview.alt = '';
+          preview.loading = 'lazy';
+          button.appendChild(preview);
+        }
+        if (type !== 'image') {
+          const play = document.createElement('span');
+          play.textContent = '▶';
+          play.setAttribute('aria-hidden', 'true');
+          button.appendChild(play);
+        }
+        button.addEventListener('click', () => showSlide(index));
+        thumbnails.appendChild(button);
+        return button;
+      }) : [];
+
+      function showSlide(index) {
+        current = (index + media.length) % media.length;
+        const { type, src } = media[current];
+        clearMedia();
+        let element;
+        if (type === 'video') {
+          element = document.createElement('video');
+          if (poster) element.poster = poster;
+          element.controls = true;
+          element.autoplay = true;
+          element.muted = true;
+          element.playsInline = true;
+          element.src = src;
+        } else if (type === 'youtube') {
+          element = document.createElement('iframe');
+          element.src = `https://www.youtube-nocookie.com/embed/${src}`;
+          element.title = `${d.modalName} · ${t['project-media-video']}`;
+          element.allow = 'encrypted-media; picture-in-picture; fullscreen';
+          element.allowFullscreen = true;
+        } else {
+          const img = new Image();
+          img.src = src;
+          img.alt = src === cover?.getAttribute('src') && cover.alt
+            ? cover.alt
+            : `${d.modalName} · ${t['project-media-image']} ${current + 1}`;
+          element = document.createElement('button');
+          element.type = 'button';
+          element.className = 'modal-image-zoom';
+          element.setAttribute('aria-label', `${t['project-media-zoom']} · ${d.modalName}`);
+          element.appendChild(img);
+          element.addEventListener('click', () => {
+            const lightbox = document.getElementById('lightbox-overlay');
+            const fullImage = document.getElementById('lightbox-img');
+            fullImage.src = src;
+            fullImage.alt = img.alt;
+            lightbox.inert = false;
+            lightbox.classList.add('is-open');
+            lightbox.removeAttribute('aria-hidden');
+            document.getElementById('lightbox-close').focus();
+          });
+        }
+        track.replaceChildren(element);
+        buttons.forEach((button, i) => button.setAttribute('aria-current', String(i === current)));
+        const active = buttons[current];
+        if (active && (active.offsetLeft < thumbnails.scrollLeft ||
+            active.offsetLeft + active.offsetWidth > thumbnails.scrollLeft + thumbnails.clientWidth)) {
+          thumbnails.scrollLeft = active.offsetLeft - thumbnails.clientWidth / 2 + active.offsetWidth / 2;
+        }
+      }
+
+      previous.setAttribute('aria-label', t['project-media-previous']);
+      next.setAttribute('aria-label', t['project-media-next']);
+      previous.onclick = () => showSlide(current - 1);
+      next.onclick = () => showSlide(current + 1);
+      showSlide(0);
+    }
 
     function openModal(card) {
+      activeCard = card;
       const d = card.dataset;
       document.getElementById('modal-title').textContent     = d.modalTitle   || '';
       document.getElementById('modal-name').textContent      = d.modalName    || '';
@@ -224,13 +406,9 @@
       document.getElementById('modal-pip-label').textContent = d.modalImgfile || '';
 
       const awardBar = document.getElementById('modal-award-bar');
-      if (d.modalAward) {
-        awardBar.textContent = d.modalAward;
-        awardBar.classList.add('visible');
-      } else {
-        awardBar.textContent = '';
-        awardBar.classList.remove('visible');
-      }
+      const award = d.modalAward || card.querySelector('.project-award-banner')?.textContent || '';
+      awardBar.textContent = award;
+      awardBar.classList.toggle('visible', Boolean(award));
 
       const tagsEl = document.getElementById('modal-tags');
       tagsEl.innerHTML = (d.modalTags || '').split(',').map(t =>
@@ -238,8 +416,11 @@
       ).join('');
 
       const link = document.getElementById('modal-link');
+      link.hidden = !d.modalLink;
       link.href        = d.modalLink      || '#';
-      link.textContent = '→ ' + (d.modalLinklabel || 'view project');
+      link.textContent = d.modalLinklabel
+        ? '→ ' + d.modalLinklabel
+        : card.querySelector('.project-link')?.textContent || '';
 
       const liLink = document.getElementById('modal-linkedin');
       if (d.modalLinkedin) {
@@ -249,115 +430,31 @@
         liLink.style.display = 'none';
       }
 
-      // ── Image / Video media ───────────────────────────────────────────
-      const videoSrc = d.modalVideo;
-      const imgs = d.modalImgs
-        ? d.modalImgs.split(',').map(s => s.trim()).filter(Boolean)
-        : (d.modalImg ? [d.modalImg] : []);
+      const devpost = card.querySelector('.project-devpost');
+      const modalDevpost = document.getElementById('modal-devpost');
+      modalDevpost.hidden = !devpost;
+      if (devpost) modalDevpost.href = devpost.href;
 
-      const track       = document.getElementById('modal-carr-track');
-      const prevBtn     = document.getElementById('modal-carr-prev');
-      const nextBtn     = document.getElementById('modal-carr-next');
-      const dotsEl      = document.getElementById('modal-carr-dots');
-      const placeholder = document.getElementById('modal-placeholder');
-
-      track.innerHTML  = '';
-      dotsEl.innerHTML = '';
-
-      if (videoSrc) {
-        placeholder.style.display = 'none';
-        const vid = document.createElement('video');
-        vid.src = videoSrc;
-        vid.controls = true;
-        vid.autoplay = true;
-        vid.muted = true;
-        vid.loop = true;
-        vid.playsInline = true;
-        vid.className = 'modal-carr-img active';
-        vid.style.objectFit = d.modalFit || 'contain';
-        vid.style.width = '100%';
-        vid.style.height = '100%';
-        track.appendChild(vid);
-        prevBtn.style.display = 'none';
-        nextBtn.style.display = 'none';
-        dotsEl.style.display = 'none';
-      } else if (imgs.length > 0) {
-        placeholder.style.display = 'none';
-        imgs.forEach((src, i) => {
-          const img = document.createElement('img');
-          img.src       = src;
-          img.alt       = d.modalImgalt || '';
-          img.className = 'modal-carr-img' + (i === 0 ? ' active' : '');
-          img.style.objectFit = d.modalFit || 'cover';
-          
-          // Open lightbox on click
-          img.addEventListener('click', () => {
-            const lightbox = document.getElementById('lightbox-overlay');
-            const lImg = document.getElementById('lightbox-img');
-            if(lightbox && lImg) {
-              lImg.src = src;
-              lightbox.classList.add('is-open');
-              lightbox.removeAttribute('aria-hidden');
-            }
-          });
-          
-          track.appendChild(img);
-        });
-      } else {
-        placeholder.style.display = '';
-      }
-
-      if (imgs.length > 1) {
-        imgs.forEach((_, i) => {
-          const dot = document.createElement('button');
-          dot.className = 'modal-c-dot' + (i === 0 ? ' active' : '');
-          dot.setAttribute('aria-label', 'Image ' + (i + 1));
-          dotsEl.appendChild(dot);
-        });
-        prevBtn.style.display = '';
-        nextBtn.style.display = '';
-      } else {
-        prevBtn.style.display = 'none';
-        nextBtn.style.display = 'none';
-      }
-
-      let current   = 0;
-      const allImgs = Array.from(track.querySelectorAll('.modal-carr-img'));
-      const allDots = Array.from(dotsEl.querySelectorAll('.modal-c-dot'));
-
-      function goTo(idx) {
-        current = Math.max(0, Math.min(allImgs.length - 1, idx));
-        allImgs.forEach((el, i) => el.classList.toggle('active', i === current));
-        allDots.forEach((el, i) => el.classList.toggle('active', i === current));
-        prevBtn.disabled = current === 0;
-        nextBtn.disabled = current === allImgs.length - 1;
-      }
-
-      prevBtn.onclick = () => goTo(current - 1);
-      nextBtn.onclick = () => goTo(current + 1);
-      allDots.forEach((dot, i) => { dot.onclick = () => goTo(i); });
-
-      if (allImgs.length > 1) goTo(0);
+      openGallery(card);
 
       overlay.classList.add('is-open');
+      overlay.inert = false;
       overlay.removeAttribute('aria-hidden');
       closeBtn.focus();
 
-      // Support mobile back button
+      // Allow the browser's back button to dismiss the project.
       if (!window.history.state || !window.history.state.modalOpen) {
-        const newState = { modalOpen: true };
-        if (window.history.state && window.history.state.projectsOpen) {
-          newState.projectsOpen = true;
-        }
-        window.history.pushState(newState, "");
+        window.history.pushState({ modalOpen: true }, '');
       }
     }
 
     function closeModalUI() {
+      if (!overlay.classList.contains('is-open')) return;
       overlay.classList.remove('is-open');
+      activeCard?.querySelector('.project-open')?.focus({ preventScroll: true });
+      overlay.inert = true;
       overlay.setAttribute('aria-hidden', 'true');
-      const vids = overlay.querySelectorAll('video');
-      vids.forEach(v => { v.pause(); v.currentTime = 0; });
+      clearMedia();
     }
 
     function closeModal() {
@@ -377,241 +474,16 @@
     closeBtn?.addEventListener('click', closeModal);
     closeBtn?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') closeModal(); });
     overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && overlay.classList.contains('is-open') &&
+          !document.getElementById('lightbox-overlay')?.classList.contains('is-open')) closeModal();
+    });
 
     // open on card click (not on link click)
-    document.querySelectorAll('.project-win').forEach(card => {
+    document.querySelectorAll('#projects .project-win').forEach(card => {
       card.addEventListener('click', e => {
-        // Prevent opening if clicking a link or inside the spotlight carousel
-        if (e.target.closest('.project-link') || card.closest('.spotlight-track') || card.closest('.proj-page-grid')) return;
+        if (e.target.closest('a')) return;
         openModal(card);
-      });
-      card.addEventListener('keydown', e => {
-        if (card.closest('.spotlight-track') || card.closest('.proj-page-grid')) return;
-        if (e.key === 'Enter' || e.key === ' ') openModal(card);
-      });
-    });
-  })();
-
-  // ── Projects carousel ────────────────────────────────────────
-  (function () {
-    const track = document.getElementById('projects-track');
-    const dotsEl = document.getElementById('proj-dots');
-    const prevBtn = document.getElementById('proj-prev');
-    const nextBtn = document.getElementById('proj-next');
-    if (!track || !dotsEl || !prevBtn || !nextBtn) return;
-
-    const cards = Array.from(track.querySelectorAll('.project-win'));
-    const dots  = Array.from(dotsEl.querySelectorAll('.c-dot'));
-    let current = 0;
-
-    function visibleCount() {
-      // how many cards fit in the track's visible width
-      const cardW = cards[0] ? cards[0].offsetWidth + 20 : 1;
-      return Math.max(1, Math.round(track.clientWidth / cardW));
-    }
-
-    function setActive(idx) {
-      current = Math.max(0, Math.min(cards.length - 1, idx));
-      dots.forEach((d, i) => d.classList.toggle('active', i === current));
-      prevBtn.disabled = current === 0;
-      nextBtn.disabled = current >= cards.length - visibleCount();
-    }
-
-    function scrollTo(idx) {
-      setActive(idx);
-      const card = cards[current];
-      track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
-    }
-
-    prevBtn.addEventListener('click', () => scrollTo(current - 1));
-    nextBtn.addEventListener('click', () => scrollTo(current + 1));
-    dots.forEach((d, i) => d.addEventListener('click', () => scrollTo(i)));
-
-    // sync dot on native scroll (swipe)
-    let scrollTimer;
-    track.addEventListener('scroll', () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        const cardW = cards[0] ? cards[0].offsetWidth + 20 : 1;
-        const idx = Math.round(track.scrollLeft / cardW);
-        setActive(idx);
-      }, 80);
-    }, { passive: true });
-
-    // init
-    setActive(0);
-  })();
-
-  // ── Card image auto-slideshow ────────────────────────────────
-  (function () {
-    document.querySelectorAll('.project-win[data-modal-imgs]').forEach(card => {
-      const srcs = card.dataset.modalImgs.split(',').map(s => s.trim()).filter(Boolean);
-      if (srcs.length <= 1) return;
-      const img = card.querySelector('.project-screenshot');
-      if (!img) return;
-      let idx = 0;
-      setInterval(() => {
-        idx = (idx + 1) % srcs.length;
-        img.style.opacity = '0';
-        setTimeout(() => {
-          img.src = srcs[idx];
-          img.style.opacity = '1';
-        }, 340);
-      }, 3500);
-    });
-  })();
-
-  // ── Projects full-page view ──────────────────────────────────
-  (function () {
-    const overlay    = document.getElementById('proj-page-overlay');
-    const closeBtn   = document.getElementById('proj-page-close');
-    const expandBtn  = document.getElementById('projects-expand-btn');
-    const grid       = document.getElementById('proj-page-grid');
-    const spotPrev   = document.getElementById('spot-prev');
-    const spotNext   = document.getElementById('spot-next');
-    const spotPrevCard   = document.getElementById('spot-prev-card');
-    const spotCenterCard = document.getElementById('spot-center-card');
-    const spotNextCard   = document.getElementById('spot-next-card');
-    if (!overlay || !expandBtn || !grid) return;
-
-    const srcCards = Array.from(document.querySelectorAll('#projects .project-win'));
-    let spotIdx = 0;
-
-    function getProjectData(i) {
-      const n = srcCards.length;
-      const card = srcCards[((i % n) + n) % n];
-      if (!card) return null;
-      const d = card.dataset;
-      const imgs = d.modalImgs
-        ? d.modalImgs.split(',').map(s => s.trim()).filter(Boolean)
-        : (d.modalImg ? [d.modalImg] : []);
-      return { 
-        name: d.modalName, 
-        icon: d.modalIcon, 
-        award: d.modalAward,
-        desc: d.modalDesc, /* Added description */
-        video: d.modalVideo || '',
-        img: imgs[0] || '', 
-        tags: (d.modalTags || '').split(','), 
-        realIdx: ((i % n) + n) % n 
-      };
-    }
-
-    function renderSpotCard(el, i) {
-      const d = getProjectData(i);
-      if (!d) { el.innerHTML = ''; return; }
-      el.innerHTML =
-        `<div class="spot-img">` +
-          (d.video ? `<video src="${d.video}" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;"></video>` : (d.img ? `<img src="${d.img}" alt="${d.name}" loading="lazy">` : `<span class="spot-icon">${d.icon || ''}</span>`)) +
-          (d.award ? `<div class="spot-award">${d.award}</div>` : '') +
-        `</div>` +
-        `<div class="spot-info">` +
-          `<div class="spot-name">${d.name || ''}</div>` +
-          (el.classList.contains('spot-center') && d.desc ? `<div class="spot-desc">${d.desc}</div>` : '') +
-          `<div class="tag-list">${d.tags.map(t => `<span class="tag">${t.trim()}</span>`).join('')}</div>` +
-        `</div>`;
-      el.dataset.realIdx = d.realIdx;
-    }
-
-    function updateSpotlight() {
-      const n = srcCards.length;
-      const prevIdx   = ((spotIdx - 1) % n + n) % n;
-      const nextIdx   = (spotIdx + 1) % n;
-      renderSpotCard(spotPrevCard,   prevIdx);
-      renderSpotCard(spotCenterCard, spotIdx);
-      renderSpotCard(spotNextCard,   nextIdx);
-      // highlight active card in grid
-      grid.querySelectorAll('.project-win').forEach((c, i) => {
-        c.classList.toggle('spot-active', i === spotIdx);
-      });
-    }
-
-    function openModal(realIdx) {
-      const card = srcCards[realIdx];
-      if (!card) return;
-      card.click();
-    }
-
-    function populateGrid() {
-      grid.innerHTML = '';
-      srcCards.forEach((card, i) => {
-        const clone = card.cloneNode(true);
-        clone.style.flex = '';
-        clone.addEventListener('click', e => {
-          if (e.target.closest('.project-link')) return;
-          spotIdx = i;
-          updateSpotlight();
-          spotCenterCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
-        grid.appendChild(clone);
-      });
-    }
-
-    function openProjectsPage(startIdx) {
-      spotIdx = startIdx || 0;
-      populateGrid();
-      updateSpotlight();
-      overlay.classList.add('is-open');
-      overlay.removeAttribute('aria-hidden');
-      document.body.style.overflow = 'hidden';
-
-      // Support mobile back button
-      if (!window.history.state || !window.history.state.projectsOpen) {
-        window.history.pushState({ projectsOpen: true }, "");
-      }
-    }
-
-    function closeProjectsPageUI() {
-      overlay.classList.remove('is-open');
-      overlay.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-
-    function closeProjectsPage() {
-      if (window.history.state && window.history.state.projectsOpen) {
-        window.history.back();
-      } else {
-        closeProjectsPageUI();
-      }
-    }
-
-    window.addEventListener('popstate', (e) => {
-      if (!e.state || !e.state.projectsOpen) {
-        closeProjectsPageUI();
-      }
-    });
-
-    expandBtn.addEventListener('click', () => openProjectsPage(0));
-
-    closeBtn.addEventListener('click', closeProjectsPage);
-    closeBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') closeProjectsPage(); });
-    overlay.addEventListener('click', e => { if (e.target === overlay) closeProjectsPage(); });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeProjectsPage();
-    });
-
-    spotPrev.addEventListener('click', () => {
-      spotIdx = ((spotIdx - 1) % srcCards.length + srcCards.length) % srcCards.length;
-      updateSpotlight();
-    });
-    spotNext.addEventListener('click', () => {
-      spotIdx = (spotIdx + 1) % srcCards.length;
-      updateSpotlight();
-    });
-
-    // clicking a spotlight card opens the detail modal
-    [spotPrevCard, spotCenterCard, spotNextCard].forEach(el => {
-      el.addEventListener('click', () => {
-        const ri = parseInt(el.dataset.realIdx);
-        if (!isNaN(ri)) {
-          if (el === spotCenterCard) {
-            openModal(ri);
-          } else {
-            spotIdx = ri;
-            updateSpotlight();
-          }
-        }
       });
     });
   })();
@@ -787,7 +659,7 @@
     'cat cv.pdf': () => {
       appendLine('Downloading CV...');
       const a = document.createElement('a');
-      a.href = 'Profile.pdf';
+      a.href = 'Marc%20Lumbreras%20Torregrosa%20-%20CV.pdf';
       a.download = 'Marc_Lumbreras_CV.pdf';
       document.body.appendChild(a);
       a.click();
@@ -797,7 +669,7 @@
     'cv': () => {
       appendLine('Opening CV...');
       const a = document.createElement('a');
-      a.href = 'Profile.pdf';
+      a.href = 'Marc%20Lumbreras%20Torregrosa%20-%20CV.pdf';
       a.download = 'Marc_Lumbreras_CV.pdf';
       document.body.appendChild(a);
       a.click();
@@ -1148,7 +1020,7 @@
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       // dotted grid (subtle)
-      ctx.fillStyle = 'rgba(26,26,26,0.08)';
+      ctx.fillStyle = 'rgba(20,41,29,0.08)';
       for (let y = 0; y < ROWS; y++) {
         for (let x = 0; x < COLS; x++) {
           ctx.fillRect(x * CELL + CELL/2 - 0.5, y * CELL + CELL/2 - 0.5, 1, 1);
@@ -1161,14 +1033,14 @@
       ctx.fillRect(fx + 4, fy + 6, 12, 12);
       ctx.fillRect(fx + 5, fy + 5, 10, 1);
       ctx.fillRect(fx + 5, fy + 18, 10, 1);
-      ctx.fillStyle = '#1A1A1A';
+      ctx.fillStyle = '#14291D';
       ctx.fillRect(fx + 11, fy + 3, 2, 3); // stem
       ctx.fillStyle = '#5BAD72';
       ctx.fillRect(fx + 13, fy + 4, 3, 2); // leaf
 
       // snake
       snake.forEach((s, i) => {
-        ctx.fillStyle = i === 0 ? '#1A1A1A' : '#4A7C59';
+        ctx.fillStyle = i === 0 ? '#14291D' : '#2F6B49';
         ctx.fillRect(s.x * CELL + 1, s.y * CELL + 1, CELL - 2, CELL - 2);
         if (i === 0) {
           // eyes
@@ -1179,7 +1051,7 @@
       });
 
       // border
-      ctx.strokeStyle = '#1A1A1A';
+      ctx.strokeStyle = '#14291D';
       ctx.lineWidth = 2;
       ctx.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
     }
@@ -1306,6 +1178,8 @@
 
     function closeLightbox() {
       overlay.classList.remove('is-open');
+      document.querySelector('#modal-carr-track .modal-image-zoom')?.focus({ preventScroll: true });
+      overlay.inert = true;
       overlay.setAttribute('aria-hidden', 'true');
     }
 

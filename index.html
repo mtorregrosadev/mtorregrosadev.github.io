@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="theme-color" content="#14291D" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Marc Lumbreras — mtorregrosa.is-a.dev</title>
   <meta name="description" content="Marc Lumbreras — Junior Developer & CS student at La Salle BCN. Building AI apps, winning hackathons, and working on embedded systems." />
@@ -17,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261202-12" />
 </head>
 <body>
 
@@ -25,7 +26,7 @@
      NAVBAR
 ══════════════════════════════════════════════════════════════════ -->
 <nav id="menubar" role="navigation" aria-label="Main navigation">
-  <a href="#" class="nav-logo"><span id="logo-cmd" title="play snake">⌘</span> mtorregrosa.is-a.dev</a>
+  <a href="#" class="nav-logo"><span id="logo-cmd" title="play snake"><svg class="brand-mark" viewBox="0 0 8 5" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1" fill="currentColor"/><rect x="1" y="1" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="1" height="1" fill="currentColor"/><rect x="1" y="3" width="1" height="1" fill="currentColor"/><rect x="0" y="4" width="1" height="1" fill="currentColor"/><rect x="3" y="4" width="1" height="1" fill="currentColor"/><rect x="4" y="4" width="1" height="1" fill="currentColor"/><rect x="5" y="4" width="1" height="1" fill="currentColor"/><rect x="6" y="4" width="1" height="1" fill="currentColor"/></svg></span><span class="brand-text">mtorregrosa<span class="brand-dot">.</span>is-a.dev</span></a>
   <div class="nav-links">
     <a href="#about"      data-i18n="nav-about"></a>
     <a href="#skills"     data-i18n="nav-skills"></a>
@@ -47,7 +48,8 @@
   ══════════════════════════════════════════════════════════════════ -->
   <section id="hero" aria-label="Introduction">
     <p class="hero-eyebrow" data-i18n="hero-eyebrow"></p>
-    <h1 class="hero-name">Marc Lumbreras</h1>
+    <div class="hero-mark" aria-hidden="true"><svg class="brand-mark hero-mark-svg" viewBox="0 0 8 5" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1" fill="currentColor"/><rect x="1" y="1" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="1" height="1" fill="currentColor"/><rect x="1" y="3" width="1" height="1" fill="currentColor"/><rect x="0" y="4" width="1" height="1" fill="currentColor"/><rect class="mark-cursor" x="3" y="4" width="1" height="1" fill="currentColor"/><rect class="mark-cursor" x="4" y="4" width="1" height="1" fill="currentColor"/><rect class="mark-cursor" x="5" y="4" width="1" height="1" fill="currentColor"/><rect class="mark-cursor" x="6" y="4" width="1" height="1" fill="currentColor"/></svg></div>
+    <h1 class="hero-name">Marc <span class="hero-name-accent">Lumbreras</span></h1>
     <p class="hero-role" data-i18n="hero-role"></p>
     <p class="hero-tagline" data-i18n="hero-tagline"></p>
     <div class="hero-cta">
@@ -356,29 +358,60 @@
         <span class="h-dots" style="color:var(--dot-red);">●</span>
         <span class="h-dots" style="color:var(--dot-yellow);">●</span>
         <span class="h-dots" style="color:var(--dot-green);">○</span>
-        projects/
+        <span data-i18n="nav-projects">Projects</span>
       </h2>
-      <button class="projects-expand-btn" id="projects-expand-btn" aria-label="Open full projects view">expand ↗</button>
     </div>
 
-    <!-- carousel wrapper -->
-    <div class="carousel-wrap">
-      <div class="projects-track" id="projects-track">
+    <div class="projects-wrap">
+      <div class="projects-grid projects-featured">
+<article class="win-card project-win project-feature"
+          data-modal-title="Rödinguer/"
+          data-modal-imgs="src/rodinguer-workshop.webp,src/rodinguer-render.webp,src/rodinguer-app.webp,src/rodinguer-cupra.webp,src/rodinguer-modes.webp,src/rodinguer-fleet.webp,src/rodinguer-viewer.webp"
+          data-modal-name="Rödinguer"
+          data-modal-video="src/rodinguer-demo.mp4,src/rodinguer-render.mp4"
+          data-modal-poster="src/rodinguer-render.webp"
+          data-modal-desc="Built with my team at HackEPS 2026 for Rodi Motor Services. Rödinguer reads tyre markings, detects bodywork damage from a 360° video and reconstructs the vehicle in 3D with Gaussian splatting. We won the Solana implementation prize. The project records each inspection report’s hash on Solana devnet."
+          data-i18n-desc="proj-rodinguer-desc"
+          data-modal-tags="React,FastAPI,Gaussian Splatting,Solana"
+          data-modal-link="https://github.com/IbrA-kml/Rodinguer">
+          <div class="title-bar">
+            <div class="dots" aria-hidden="true">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <span class="title-text">Rödinguer/</span>
+          </div>
+          <div class="project-award-banner" data-i18n="proj-rodinguer-award">🏆 Winner MLH — Rodi HackEPS 2026</div>
+          <div class="project-img">
+            <img class="project-screenshot" loading="lazy" src="src/rodinguer-workshop.webp" alt="Rödinguer · Vehicle inspection dashboard" />
+          </div>
+          <div class="win-body">
+            <h3 class="project-name">Rödinguer</h3>
+            <p class="project-desc" data-i18n="proj-rodinguer-card">AI-assisted vehicle inspections for Rodi Motor Services, with 360° damage detection, 3D reconstruction and inspection certificates on Solana.</p>
+            <div class="tag-list">
+              <span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">Gaussian Splatting</span><span class="tag">Solana</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="proj-rodinguer-watch">Watch 3D render</button>
+              <a href="https://github.com/IbrA-kml/Rodinguer" target="_blank" rel="noopener" class="project-link" data-i18n="project-github">GitHub ↗</a>
+              <a href="https://devpost.com/software/rodinguer" target="_blank" rel="noopener" class="project-link project-devpost">Devpost ↗</a>
+            </div>
+          </div>
+        </article>
 
-      <!-- RUTA DAMM — 🏆 InterHack 2026 -->
-      <article class="win-card project-win"
+<article class="win-card project-win"
         data-modal-title="Ruta-Damm/"
         data-modal-icon="🚛"
         data-modal-img="src/Hack-rutes.webp"
-        data-modal-imgs="src/Hack-rutes.webp,src/Hack-carrega.webp,src/interhack-1.webp,src/interhack-2.webp,src/interhack-3.webp,src/interhack-4.webp"
+        data-modal-imgs="src/Hack-rutes.webp,src/Hack-carrega.webp,src/interhack-1.webp,src/interhack-2.webp,src/interhack-3.webp,src/interhack-4.webp,src/rutadamm-mobile.webp,src/rutadamm-mobile-2.webp"
         data-modal-imgalt="Ruta Damm screenshot"
         data-modal-imgfile="ruta-damm.png"
+        data-modal-youtube="K_nyEvuIJjI"
         data-modal-name="Ruta Damm"
         data-modal-desc="Route optimisation and cargo configuration tool for Damm's delivery operations, built at InterHack 2026. Solves real logistics challenges: optimal delivery routes and smart cargo loading using TypeScript and geographic algorithms."
         data-modal-tags="TypeScript,Logistics,Hackathon"
         data-modal-link="https://github.com/mtorregrosadev/Ruta-Damm_InterHack-2026"
         data-modal-linklabel="View on GitHub"
-        data-modal-award="🏆 Winner — Damm InterHack 2026"
+        data-modal-award="🏆 Winner MLH — Damm InterHack 2026"
         data-modal-linkedin="https://www.linkedin.com/in/marclumbreras">
         <div class="title-bar">
           <div class="dots">
@@ -393,7 +426,6 @@
             <span class="pip-icon">🚛</span>
             <span class="pip-label">ruta-damm.png</span>
           </div>
-          <div class="project-expand-hint">click to expand ↗</div>
         </div>
         <div class="win-body">
           <h3 class="project-name">Ruta Damm</h3>
@@ -401,24 +433,29 @@
           <div class="tag-list">
             <span class="tag">TypeScript</span><span class="tag">Logistics</span><span class="tag">Hackathon</span>
           </div>
-          <a href="https://github.com/mtorregrosadev/Ruta-Damm_InterHack-2026" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+          <div class="project-actions">
+            <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
+            <a href="https://github.com/mtorregrosadev/Ruta-Damm_InterHack-2026" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+            <a href="https://devpost.com/software/ruta-damm" target="_blank" rel="noopener" class="project-link project-devpost">Devpost ↗</a>
+          </div>
         </div>
       </article>
 
-      <!-- DEWI — 🥇 1st Place TecnoCampus Hackathon -->
-      <article class="win-card project-win"
+<article class="win-card project-win"
         data-modal-title="hackathon-Dewi/"
         data-modal-icon="💧"
         data-modal-img="src/Dewi-Hack.webp"
         data-modal-imgalt="Dewi app screenshot"
         data-modal-imgfile="dewi.png"
+        data-modal-imgs="src/Dewi-Hack.webp,src/dewi-consumption.webp,src/dewi-waterfinder.webp"
+        data-modal-videos="src/dewi-demo.mp4"
         data-modal-name="Dewi"
         data-modal-desc="Web app built for the 8th TecnoCampus Hackathon. Monitors and visualises water consumption in real time, helping users understand and reduce their sustainable resource use. Won 1st place out of all participating teams."
         data-modal-tags="TypeScript,React,Hackathon"
         data-modal-link="https://github.com/eduolihez/hackathon-Dewi"
         data-modal-linklabel="View on GitHub"
         data-modal-award="🥇 1st Place — 8th TecnoCampus Hackathon"
-        data-modal-linkedin="https://www.linkedin.com/in/marclumbreras">
+        data-modal-linkedin="https://es.linkedin.com/posts/jannaranjobanaset_hackathon2025-tecnocampus-primerpremio-activity-7315329603743440898-xf_G">
         <div class="title-bar">
           <div class="dots">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
@@ -432,7 +469,6 @@
             <span class="pip-icon">💧</span>
             <span class="pip-label">dewi.png</span>
           </div>
-          <div class="project-expand-hint">click to expand ↗</div>
         </div>
         <div class="win-body">
           <h3 class="project-name">Dewi</h3>
@@ -440,19 +476,90 @@
           <div class="tag-list">
             <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Hackathon</span>
           </div>
-          <a href="https://github.com/eduolihez/hackathon-Dewi" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+          <div class="project-actions">
+            <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
+            <a href="https://github.com/eduolihez/hackathon-Dewi" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+          </div>
         </div>
       </article>
+      </div>
+      <div class="projects-grid projects-products">
+<article class="win-card project-win"
+          data-modal-title="MultiTarget/"
+          data-modal-imgs="src/multitarget-home.webp,src/multitarget-calendar.webp,src/multitarget-grades.webp"
+          data-modal-videos="src/multitarget-demo.mp4"
+          data-modal-poster="src/multitarget-home.webp"
+          data-modal-name="MultiTarget"
+          data-modal-img="src/multitarget-home.webp"
+          data-modal-desc="University companion I built with Jordi Portabella. The Flutter app brings class schedules, deadlines and grades together and syncs them with Moodle. Its AI assistant answers questions about your courses and can use tools exposed by a modular .NET desktop agent."
+          data-i18n-desc="proj-multitarget-desc"
+          data-modal-tags="Flutter,.NET,Supabase,Moodle">
+          <div class="title-bar">
+            <div class="dots" aria-hidden="true">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <span class="title-text">MultiTarget/</span>
+          </div>
+          <div class="project-img project-preview-multitarget">
+            <img class="project-phone-shot" loading="lazy" src="src/multitarget-home.webp" width="440" height="920" alt="MultiTarget · Inici al mòbil" />
+            <img class="project-phone-shot" loading="lazy" src="src/multitarget-calendar.webp" width="440" height="920" alt="MultiTarget · Calendari al mòbil" />
+            <img class="project-phone-shot" loading="lazy" src="src/multitarget-grades.webp" width="440" height="920" alt="MultiTarget · Notes al mòbil" />
+          </div>
+          <div class="win-body">
+            <h3 class="project-name">MultiTarget</h3>
+            <p class="project-desc" data-i18n="proj-multitarget-card">Class schedules, deadlines, grades and an AI assistant in one app. Built with Jordi Portabella.</p>
+            <div class="tag-list">
+              <span class="tag">Flutter</span><span class="tag">.NET</span><span class="tag">Supabase</span><span class="tag">Moodle</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
+            </div>
+          </div>
+        </article>
 
-      <!-- ALVOLANT -->
-      <article class="win-card project-win"
+<article class="win-card project-win"
+          data-modal-title="Aria/"
+          data-modal-imgs="src/aria-board.webp,src/aria-pic.webp,src/aria-circuit.webp,src/aria-surface.webp"
+          data-modal-videos="src/aria-tutor.mp4,src/aria-quicksort.mp4"
+          data-modal-name="Aria"
+          data-modal-img="src/aria-board.webp"
+          data-modal-desc="A voice tutor powered by Gemini Live. Aria can see a shared window and explain concepts on an interactive board with graphs, circuits and step-by-step code execution. It uses MultiTarget to bring your subjects, notes and calendar into the session."
+          data-i18n-desc="proj-aria-desc"
+          data-modal-tags="TypeScript,Bun,Gemini Live,MCP"
+          data-modal-link="https://aria.alvolant.me/demo">
+          <div class="title-bar">
+            <div class="dots" aria-hidden="true">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <span class="title-text">Aria/</span>
+          </div>
+          <div class="project-img project-preview-aria">
+            <img class="project-screenshot" loading="lazy" src="src/aria-board.webp" width="1440" height="900" alt="Aria's interactive whiteboard with graphs and code" data-i18n-alt="proj-aria-alt" />
+          </div>
+          <div class="win-body">
+            <h3 class="project-name">Aria</h3>
+            <p class="project-desc" data-i18n="proj-aria-card">A voice tutor that draws on an interactive whiteboard and uses your MultiTarget courses for context.</p>
+            <div class="tag-list">
+              <span class="tag">TypeScript</span><span class="tag">Bun</span><span class="tag">Gemini Live</span><span class="tag">MCP</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
+              <a href="https://aria.alvolant.me/demo" target="_blank" rel="noopener" class="project-link" data-i18n="project-demo">Open demo ↗</a>
+            </div>
+          </div>
+        </article>
+
+<article class="win-card project-win"
         data-modal-title="AlVolant/"
         data-modal-icon="🚌"
         data-modal-video="alvolant/videos/alvolant-presentacio-en.mp4"
         data-modal-video-en="alvolant/videos/alvolant-presentacio-en.mp4"
         data-modal-video-default="alvolant/videos/alvolant-presentacio.mp4"
-        data-modal-fit="contain"
         data-modal-imgalt="AlVolant mobile app presentation video"
+        data-modal-imgs="src/alvolant-cover.webp,src/alvolant-home.webp,src/alvolant-map.webp,src/alvolant-routes.webp,src/alvolant-settings.webp"
+        data-modal-videos="alvolant/videos/01-cerca-m30-retrat.mp4,alvolant/videos/02-inici-servei-retrat.mp4,alvolant/videos/03-simulacio-m30-retrat.mp4,alvolant/videos/04-simulacio-m30-horitzontal.mp4,alvolant/videos/05-preferencies-retrat.mp4"
+        data-modal-youtube="4uqo32FLHzo"
+        data-modal-poster="src/alvolant-cover.webp"
         data-modal-name="AlVolant"
         data-modal-desc="iPhone-first companion for preparing and following bus services across Barcelona's integrated transport network. Combines live GTFS and traffic data, route setup and resilient navigation in an Expo/React Native app backed by FastAPI."
         data-i18n-desc="proj-alvolant-desc"
@@ -472,7 +579,6 @@
             <span class="pip-icon">🚌</span>
             <span class="pip-label">alvolant.mp4</span>
           </div>
-          <div class="project-expand-hint">click to expand ↗</div>
         </div>
         <div class="win-body">
           <h3 class="project-name">AlVolant</h3>
@@ -480,16 +586,22 @@
           <div class="tag-list">
             <span class="tag">React Native</span><span class="tag">FastAPI</span><span class="tag">GTFS</span>
           </div>
-          <a href="https://alvolant.me" target="_blank" rel="noopener" class="project-link">→ web</a>
+          <div class="project-actions">
+            <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
+            <a href="https://alvolant.me" target="_blank" rel="noopener" class="project-link">→ web</a>
+            <a href="https://devpost.com/software/alvolant" target="_blank" rel="noopener" class="project-link project-devpost">Devpost ↗</a>
+          </div>
         </div>
       </article>
-
-      <!-- OCTOP-SCRAPER -->
-      <article class="win-card project-win"
+      </div>
+      <details class="projects-archive">
+        <summary><span data-i18n="projects-more">More projects</span></summary>
+        <div class="projects-grid projects-other">
+<article class="win-card project-win"
         data-modal-title="Octop-Scraper/"
         data-modal-icon="⚡"
         data-modal-img="src/Octopus-2.webp"
-        data-modal-imgs="src/Octopus-2.webp,src/Octopus.webp"
+        data-modal-imgs="src/Octopus-2.webp,src/Octopus.webp,src/octop-chart.webp"
         data-modal-imgalt="Octop-Scraper screenshot"
         data-modal-imgfile="octop.png"
         data-modal-name="Octop-Scraper"
@@ -510,7 +622,6 @@
             <span class="pip-icon">⚡</span>
             <span class="pip-label">octop.png</span>
           </div>
-          <div class="project-expand-hint">click to expand ↗</div>
         </div>
         <div class="win-body">
           <h3 class="project-name">Octop-Scraper</h3>
@@ -518,17 +629,20 @@
           <div class="tag-list">
             <span class="tag">Python</span><span class="tag">Playwright</span><span class="tag">Automation</span>
           </div>
-          <a href="https://github.com/mtorregrosadev/Octop-Scraper" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+          <div class="project-actions">
+            <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
+            <a href="https://github.com/mtorregrosadev/Octop-Scraper" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+          </div>
         </div>
       </article>
 
-      <!-- AB-DATA-CHALLENGE-2025 -->
-      <article class="win-card project-win"
+<article class="win-card project-win"
         data-modal-title="Ab-Data-Challenge-2025/"
         data-modal-icon="📊"
-        data-modal-img=""
+        data-modal-img="src/ab-data-fusion.webp"
         data-modal-imgalt="Ab-Data-Challenge-2025 screenshot"
         data-modal-imgfile="ab-data.png"
+        data-modal-imgs="src/ab-data-fusion.webp,src/ab-data-leak.webp,src/ab-data-spike.webp"
         data-modal-name="Ab-Data-Challenge-2025"
         data-modal-desc="Water consumption anomaly detection challenge. Analyses usage patterns to surface unexpected spikes and irregular behaviour. Built with TypeScript for data processing and visualisation."
         data-modal-tags="TypeScript,Data Analysis,Anomaly Detection"
@@ -542,12 +656,12 @@
           <span class="title-text">Ab-Data-Challenge/</span>
         </div>
         <div class="project-img">
+          <img loading="lazy" src="src/ab-data-fusion.webp" alt="AB Data Challenge · Water consumption anomaly chart" class="project-screenshot" />
           <img loading="lazy" src="" alt="Ab-Data-Challenge screenshot" class="project-screenshot" />
           <div class="project-img-placeholder">
             <span class="pip-icon">📊</span>
             <span class="pip-label">ab-data.png</span>
           </div>
-          <div class="project-expand-hint">click to expand ↗</div>
         </div>
         <div class="win-body">
           <h3 class="project-name">Ab-Data-Challenge</h3>
@@ -555,12 +669,14 @@
           <div class="tag-list">
             <span class="tag">TypeScript</span><span class="tag">Data</span>
           </div>
-          <a href="https://github.com/mtorregrosadev/Ab-Data-Challenge-2025" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+          <div class="project-actions">
+            <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
+            <a href="https://github.com/mtorregrosadev/Ab-Data-Challenge-2025" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+          </div>
         </div>
       </article>
 
-      <!-- SMADEX-DATATHON-2025 -->
-      <article class="win-card project-win"
+<article class="win-card project-win"
         data-modal-title="Smadex-Datathon-2025/"
         data-modal-icon="🧠"
         data-modal-img="src/datathon-1.webp"
@@ -585,7 +701,6 @@
             <span class="pip-icon">🧠</span>
             <span class="pip-label">smadex.png</span>
           </div>
-          <div class="project-expand-hint">click to expand ↗</div>
         </div>
         <div class="win-body">
           <h3 class="project-name">Smadex Datathon</h3>
@@ -593,18 +708,22 @@
           <div class="tag-list">
             <span class="tag">Python</span><span class="tag">ML</span><span class="tag">Data</span>
           </div>
-          <a href="https://github.com/mtorregrosadev/Smadex-Datathon-2025" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+          <div class="project-actions">
+            <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
+            <a href="https://github.com/mtorregrosadev/Smadex-Datathon-2025" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+            <a href="https://devpost.com/software/snake-trainers-7jgo0p" target="_blank" rel="noopener" class="project-link project-devpost">Devpost ↗</a>
+          </div>
         </div>
       </article>
 
-      <!-- CLAWDMETER-M5FIRE -->
-      <article class="win-card project-win"
+<article class="win-card project-win"
         data-modal-title="Clawdmeter-m5fire/"
         data-modal-icon="📟"
-        data-modal-img="src/clawdmeter-2.webp"
-        data-modal-imgs="src/clawdmeter-2.webp,src/clawdmeter-3.webp,src/clawdmeter-1.webp"
+        data-modal-img="src/clawdmeter-device.webp"
+        data-modal-imgs="src/clawdmeter-device.webp,src/clawdmeter-2.webp,src/clawdmeter-3.webp,src/clawdmeter-1.webp"
         data-modal-imgalt="Clawdmeter-m5fire screenshot"
         data-modal-imgfile="clawdmeter.png"
+        data-modal-videos="src/clawdmeter-demo.mp4"
         data-modal-name="Clawdmeter-m5fire"
         data-modal-desc="Dashboard to see how much Claude usage you have left in real time."
         data-i18n-desc="proj-clawd-desc"
@@ -619,12 +738,11 @@
           <span class="title-text">Clawdmeter-m5fire/</span>
         </div>
         <div class="project-img">
-          <img loading="lazy" src="src/clawdmeter-2.webp" alt="Clawdmeter-m5fire screenshot" class="project-screenshot" />
+          <img loading="lazy" src="src/clawdmeter-device.webp" alt="Clawdmeter-m5fire running on an M5Stack Fire" class="project-screenshot" />
           <div class="project-img-placeholder">
             <span class="pip-icon">📟</span>
             <span class="pip-label">clawdmeter.png</span>
           </div>
-          <div class="project-expand-hint">click to expand ↗</div>
         </div>
         <div class="win-body">
           <h3 class="project-name">Clawdmeter-m5fire</h3>
@@ -632,28 +750,93 @@
           <div class="tag-list">
             <span class="tag">C++</span><span class="tag">M5Stack</span><span class="tag">IoT</span>
           </div>
-          <a href="https://github.com/mtorregrosadev/Clawdmeter-m5fire" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+          <div class="project-actions">
+            <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
+            <a href="https://github.com/mtorregrosadev/Clawdmeter-m5fire" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+          </div>
         </div>
       </article>
 
-      </div><!-- /projects-track -->
-
-      <!-- navigation -->
-      <div class="carousel-controls">
-        <button class="carousel-arrow" id="proj-prev" aria-label="Previous project">←</button>
-        <div class="carousel-dots" id="proj-dots">
-          <button class="c-dot active" aria-label="Project 1"></button>
-          <button class="c-dot" aria-label="Project 2"></button>
-          <button class="c-dot" aria-label="Project 3"></button>
-          <button class="c-dot" aria-label="Project 4"></button>
-          <button class="c-dot" aria-label="Project 5"></button>
-          <button class="c-dot" aria-label="Project 6"></button>
-          <button class="c-dot" aria-label="Project 7"></button>
-          <button class="c-dot" aria-label="Project 8"></button>
+<article class="win-card project-win"
+        data-modal-title="Near-Here/"
+        data-modal-icon="🌱"
+        data-modal-img="src/nearhere-cover.webp"
+        data-modal-imgs="src/nearhere-cover.webp,src/nearhere-history.webp,src/nearhere-ai.webp,src/nearhere-settings.webp,src/nearhere-about.webp"
+        data-modal-imgalt="Near Here app screenshots"
+        data-modal-imgfile="nearhere.png"
+        data-modal-name="Near-Here"
+        data-modal-desc="Mobile app built with Python and Flet that helps you discover nearby sustainable places using AI. My first step into programming, developed as my High School Research Project 2024–2025."
+        data-modal-tags="Python,Flet,AI"
+        data-modal-link="https://github.com/mtorregrosadev/Near-Here"
+        data-modal-linklabel="View on GitHub"
+        data-modal-award="">
+        <div class="title-bar">
+          <div class="dots">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          </div>
+          <span class="title-text">Near-Here/</span>
         </div>
-        <button class="carousel-arrow" id="proj-next" aria-label="Next project">→</button>
-      </div>
-    </div><!-- /carousel-wrap -->
+        <div class="project-img">
+          <img loading="lazy" src="src/nearhere-cover.webp" alt="Near Here app screenshots" class="project-screenshot" />
+          <div class="project-img-placeholder">
+            <span class="pip-icon">🌱</span>
+            <span class="pip-label">nearhere.png</span>
+          </div>
+        </div>
+        <div class="win-body">
+          <h3 class="project-name">Near-Here</h3>
+          <p class="project-desc">Mobile app built with Python and Flet that helps you discover nearby sustainable places using AI.</p>
+          <div class="tag-list">
+            <span class="tag">Python</span><span class="tag">Flet</span><span class="tag">AI</span>
+          </div>
+          <div class="project-actions">
+            <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
+            <a href="https://github.com/mtorregrosadev/Near-Here" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+          </div>
+        </div>
+      </article>
+
+<article class="win-card project-win"
+        data-modal-title="Terminal-MCP/"
+        data-modal-icon="🛡️"
+        data-modal-img="src/terminal-mcp-desktop.webp"
+        data-modal-imgs="src/terminal-mcp-desktop.webp,src/terminal-mcp-log.webp"
+        data-modal-imgalt="Terminal-MCP approval dashboard"
+        data-modal-imgfile="terminal-mcp.png"
+        data-modal-name="Terminal-MCP"
+        data-modal-desc="Secure MCP server with human-in-the-loop command execution: every shell command an AI agent requests must be approved by a human before it runs. Includes a dashboard with pending approvals, auto-approve rules and a live execution log."
+        data-modal-tags="MCP,Security,AI Agents"
+        data-modal-link="https://github.com/mtorregrosadev/Terminal-MCP"
+        data-modal-linklabel="View on GitHub"
+        data-modal-award="">
+        <div class="title-bar">
+          <div class="dots">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          </div>
+          <span class="title-text">Terminal-MCP/</span>
+        </div>
+        <div class="project-img">
+          <img loading="lazy" src="src/terminal-mcp-desktop.webp" alt="Terminal-MCP approval dashboard" class="project-screenshot" />
+          <div class="project-img-placeholder">
+            <span class="pip-icon">🛡️</span>
+            <span class="pip-label">terminal-mcp.png</span>
+          </div>
+        </div>
+        <div class="win-body">
+          <h3 class="project-name">Terminal-MCP</h3>
+          <p class="project-desc">Secure MCP server with human-in-the-loop command execution: every shell command an AI agent requests must be approved by a human before it runs.</p>
+          <div class="tag-list">
+            <span class="tag">MCP</span><span class="tag">Security</span><span class="tag">AI Agents</span>
+          </div>
+          <div class="project-actions">
+            <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
+            <a href="https://github.com/mtorregrosadev/Terminal-MCP" target="_blank" rel="noopener" class="project-link">→ github repo</a>
+          </div>
+        </div>
+      </article>
+        </div>
+      </details>
+    </div>
   </section>
 
   <hr class="section-sep" />
@@ -682,7 +865,7 @@
             <span class="t-out-line"><a class="t-link" href="mailto:mtorregrosadev@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2V4zm10 9L4 7v11h16V7l-8 6zM4 5l8 6 8-6H4z"/></svg>mtorregrosadev@gmail.com<span class="t-link-arrow">↗</span></a></span>
             <span class="t-out-line"><a class="t-link" href="https://github.com/mtorregrosadev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.4 3.6 1 0-.8.4-1.4.7-1.7-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>github.com/mtorregrosadev<span class="t-link-arrow">↗</span></a></span>
             <span class="t-out-line"><a class="t-link" href="https://linkedin.com/in/marclumbreras" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0H5a5 5 0 0 0-5 5v14a5 5 0 0 0 5 5h14a5 5 0 0 0 5-5V5a5 5 0 0 0-5-5zM8 19H5V8h3v11zM6.5 6.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4zM20 19h-3v-5.6c0-1.4-.5-2.3-1.7-2.3-1 0-1.5.6-1.7 1.3-.1.2-.1.6-.1.9V19h-3V8h3v1.3c.4-.6 1.1-1.5 2.8-1.5 2 0 3.6 1.3 3.6 4.2V19z"/></svg>linkedin.com/in/marclumbreras<span class="t-link-arrow">↗</span></a></span>
-            <span class="t-out-line"><a class="t-link" href="Profile.pdf" download="Marc_Lumbreras_CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span data-i18n="cv-link-label"></span><span class="t-link-arrow">↗</span></a></span>
+            <span class="t-out-line"><a class="t-link" href="Marc%20Lumbreras%20Torregrosa%20-%20CV.pdf" download="Marc_Lumbreras_CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span data-i18n="cv-link-label"></span><span class="t-link-arrow">↗</span></a></span>
             <span class="t-out-line">&nbsp;</span>
             <span class="t-out-line"><span class="t-comment"># type 'help' for available commands</span></span>
             <span class="t-out-line">&nbsp;</span>
@@ -707,40 +890,9 @@
   <a href="mailto:mtorregrosadev@gmail.com">mtorregrosadev@gmail.com</a>
 </footer>
 
-<!-- ── Projects full-page view ────────────────────────────────── -->
-<div class="proj-page-overlay" id="proj-page-overlay" aria-hidden="true">
-  <div class="proj-page-win">
-    <div class="title-bar">
-      <div class="dots">
-        <span class="dot red" id="proj-page-close" role="button" tabindex="0" title="Close"></span>
-        <span class="dot yellow"></span>
-        <span class="dot green"></span>
-      </div>
-      <span class="title-text">projects/</span>
-    </div>
-    <div class="proj-page-body">
-      <!-- Spotlight carousel -->
-      <div class="spotlight-section">
-        <button class="spotlight-arrow" id="spot-prev" aria-label="Previous project">←</button>
-        <div class="spotlight-track" id="spotlight-track">
-          <div class="spotlight-card spot-side" id="spot-prev-card"></div>
-          <div class="spotlight-card spot-center" id="spot-center-card"></div>
-          <div class="spotlight-card spot-side" id="spot-next-card"></div>
-        </div>
-        <button class="spotlight-arrow" id="spot-next" aria-label="Next project">→</button>
-      </div>
-      <!-- All projects grid -->
-      <div class="proj-page-all-wrap">
-        <div class="proj-page-all-head">all projects/</div>
-        <div class="proj-page-grid" id="proj-page-grid"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- ── Project modal ───────────────────────────────────────────── -->
-<div class="modal-overlay" id="proj-modal" aria-hidden="true">
-  <div class="modal-window" role="dialog" aria-modal="true">
+<div class="modal-overlay" id="proj-modal" aria-hidden="true" inert>
+  <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-name">
     <div class="title-bar">
       <div class="dots">
         <span class="dot red" id="modal-close" role="button" tabindex="0" title="Close"></span>
@@ -751,33 +903,40 @@
     </div>
     <div class="modal-award-bar" id="modal-award-bar"></div>
     <div class="modal-body">
-      <div class="modal-img-wrap">
-        <div class="modal-carr-track" id="modal-carr-track"></div>
-        <button class="modal-carr-btn modal-carr-prev" id="modal-carr-prev" aria-label="Previous image" style="display:none">←</button>
-        <button class="modal-carr-btn modal-carr-next" id="modal-carr-next" aria-label="Next image" style="display:none">→</button>
-        <div class="modal-carr-dots" id="modal-carr-dots"></div>
-        <div class="project-img-placeholder" id="modal-placeholder">
-          <span class="pip-icon" id="modal-pip"></span>
-          <span class="pip-label" id="modal-pip-label"></span>
+      <div class="modal-gallery">
+        <div class="modal-img-wrap">
+          <div class="modal-carr-track" id="modal-carr-track"></div>
+          <div class="project-img-placeholder" id="modal-placeholder">
+            <span class="pip-icon" id="modal-pip"></span>
+            <span class="pip-label" id="modal-pip-label"></span>
+          </div>
+        </div>
+        <div class="modal-carr-controls" id="modal-carr-controls" hidden>
+          <button type="button" class="modal-carr-btn" id="modal-carr-prev" aria-label="Previous media">←</button>
+          <div class="modal-carr-thumbs" id="modal-carr-thumbs"></div>
+          <button type="button" class="modal-carr-btn" id="modal-carr-next" aria-label="Next media">→</button>
         </div>
       </div>
       <div class="modal-info">
         <h2 class="modal-name" id="modal-name"></h2>
         <p class="modal-desc-text" id="modal-desc"></p>
         <div class="tag-list" id="modal-tags"></div>
-        <a class="modal-linkedin" id="modal-linkedin" href="#" target="_blank" rel="noopener" style="display:none">↗ See on LinkedIn</a>
-        <a class="project-link modal-link" id="modal-link" href="#" target="_blank" rel="noopener"></a>
+        <div class="project-actions">
+          <a class="project-link modal-link" id="modal-link" href="#" target="_blank" rel="noopener"></a>
+          <a class="project-link modal-link" id="modal-devpost" href="#" target="_blank" rel="noopener" hidden>Devpost ↗</a>
+          <a class="modal-linkedin" id="modal-linkedin" href="#" target="_blank" rel="noopener" style="display:none">↗ See on LinkedIn</a>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
 <!-- ── Fullscreen Image Lightbox ────────────────────────────────── -->
-<div class="lightbox-overlay" id="lightbox-overlay" aria-hidden="true">
+<div class="lightbox-overlay" id="lightbox-overlay" aria-hidden="true" inert>
   <button class="lightbox-close" id="lightbox-close" aria-label="Close fullscreen image">×</button>
   <img src="" alt="Fullscreen view" id="lightbox-img" class="lightbox-img" />
 </div>
 
-<script src="main.js" defer></script>
+<script src="main.js?v=20261202-2" defer></script>
 </body>
 </html>
