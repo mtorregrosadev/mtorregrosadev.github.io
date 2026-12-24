@@ -55,12 +55,16 @@
       "proj-rodinguer-alt": "Rödinguer · 3D vehicle reconstruction",
       "proj-rodinguer-card": "AI-assisted vehicle inspections for Rodi Motor Services, with 360° damage detection, 3D reconstruction and inspection certificates on Solana.",
       "proj-rodinguer-desc": "Built with my team at HackEPS 2026 for Rodi Motor Services. Rödinguer reads tyre markings, detects bodywork damage from a 360° video and reconstructs the vehicle in 3D with Gaussian splatting. We won the Solana implementation prize. The project records each inspection report’s hash on Solana devnet.",
-      "proj-multitarget-alt": "MultiTarget dashboard with demo data",
-      "proj-multitarget-card": "Class schedules, deadlines, grades and an AI assistant in one app. Built with Jordi Portabella.",
-      "proj-multitarget-desc": "University companion I built with Jordi Portabella. The Flutter app brings class schedules, deadlines and grades together and syncs them with Moodle. Its AI assistant answers questions about your courses and can use tools exposed by a modular .NET desktop agent.",
+      "proj-multitarget-alt": "MultiTarget home, calendar and grades on a phone",
+      "proj-multitarget-card": "Deadlines, timetable, grade forecasts and push notifications from Moodle and the secretary’s office, in one app. Built with Jordi Portabella.",
+      "proj-multitarget-desc": "University companion I built with Jordi Portabella, already in daily use. The Flutter app (iOS, Android and web) gathers deliveries, timetables, exams and grades from Moodle and the secretary’s office. It forecasts each subject’s grade from the course guide’s evaluation scheme, tells you what you still need to pass and lets you simulate scenarios without touching the real grades. New grades and deadlines arrive as push notifications that open the exact grade or rubric. Behind it run a self-hosted Supabase backend, a Go sync service with rate limiting and a circuit breaker so the university is never flooded, a Python bridge with an MCP server that lets Claude, ChatGPT or Aria read your courses, and an optional .NET desktop agent.",
       "proj-aria-alt": "Aria’s interactive whiteboard with graphs and code",
-      "proj-aria-card": "A voice tutor that draws on an interactive whiteboard and uses your MultiTarget courses for context.",
-      "proj-aria-desc": "A voice tutor powered by Gemini Live. Aria can see a shared window and explain concepts on an interactive board with graphs, circuits and step-by-step code execution. It uses MultiTarget to bring your subjects, notes and calendar into the session.",
+      "proj-aria-card": "A voice tutor who explains at a whiteboard: plots, 3D surfaces, circuits, algorithms and code that run live while she talks.",
+      "proj-aria-desc": "A study companion you talk to. Aria listens and answers out loud with Gemini Live, looks at the window you share and fills a board with about twenty kinds of interactive card: worked steps, 3D surfaces, circuits that conduct, algorithms running on real data, protocols as short films and a PIC18F4321 board that runs your assembly in a simulator. Teacher mode explains and checks you follow; Study mode asks the questions. She signs in with MultiTarget, so she knows your subjects, notes and calendar, and Claude or ChatGPT can draw on the same board through MCP. Private beta, open to MultiTarget users.",
+      "proj-aria-watch": "Watch Aria",
+      "proj-aria-access": "Private beta · MultiTarget users",
+      "proj-nearhere-card": "My first big project, written by hand from scratch: a Python and Flet app that uses AI to find sustainable places near you.",
+      "proj-nearhere-desc": "My first big project, and the first app I wrote by hand from scratch. Near Here is a mobile app in Python and Flet that uses AI to help you discover sustainable places nearby. I built it as my High School Research Project (2024–2025).",
       "cert-english": "English B2.2"
     },
     es: {
@@ -113,12 +117,16 @@
       "proj-rodinguer-alt": "Rödinguer · Reconstrucción 3D del vehículo",
       "proj-rodinguer-card": "Inspección de vehículos con IA para Rodi Motor Services, con detección de daños en 360°, reconstrucción 3D y certificados de inspección en Solana.",
       "proj-rodinguer-desc": "Proyecto que desarrollé con mi equipo en la HackEPS 2026 para Rodi Motor Services. Rödinguer lee los códigos de los neumáticos, detecta daños en la carrocería a partir de un vídeo 360° y reconstruye el vehículo en 3D con Gaussian splatting. Ganamos el premio a la implementación de Solana. El proyecto registra el hash de cada informe de inspección en la red de pruebas de Solana.",
-      "proj-multitarget-alt": "Panel de MultiTarget con datos de demostración",
-      "proj-multitarget-card": "Horarios, entregas, notas y un asistente de IA en una sola aplicación. Desarrollada con Jordi Portabella.",
-      "proj-multitarget-desc": "Asistente universitario que desarrollé con Jordi Portabella. La app Flutter reúne horarios, entregas y notas y los sincroniza con Moodle. Su asistente de IA responde preguntas sobre las asignaturas y puede usar herramientas de un agente de escritorio modular en .NET.",
+      "proj-multitarget-alt": "Inicio, calendario y notas de MultiTarget en el móvil",
+      "proj-multitarget-card": "Entregas, horario, previsión de notas y notificaciones de Moodle y la secretaría, en una sola app. Desarrollada con Jordi Portabella.",
+      "proj-multitarget-desc": "Asistente universitario que desarrollé con Jordi Portabella y que ya se usa a diario. La app Flutter (iOS, Android y web) reúne entregas, horarios, exámenes y notas de Moodle y de la secretaría. Calcula la previsión de cada asignatura según el esquema de evaluación de la guía docente, te dice qué te falta para aprobar y te deja simular escenarios sin tocar las notas reales. Las notas y entregas nuevas llegan como notificaciones que abren la nota o la rúbrica exacta. Por detrás hay un backend Supabase autoalojado, un servicio de sincronización en Go con limitador de peticiones y circuit breaker para no saturar nunca a la universidad, un puente en Python con un servidor MCP para que Claude, ChatGPT o Aria lean tus asignaturas, y un agente de escritorio opcional en .NET.",
       "proj-aria-alt": "Pizarra interactiva de Aria con gráficas y código",
-      "proj-aria-card": "Tutora por voz que dibuja en una pizarra interactiva y usa tus asignaturas de MultiTarget como contexto.",
-      "proj-aria-desc": "Tutora por voz con Gemini Live. Aria puede ver una ventana compartida y explicar conceptos en una pizarra interactiva con gráficas, circuitos y ejecución de código paso a paso. Se conecta con MultiTarget para incorporar tus asignaturas, apuntes y calendario a la sesión.",
+      "proj-aria-card": "Tutora por voz que explica en una pizarra: gráficas, superficies 3D, circuitos, algoritmos y código que se ejecutan mientras habla.",
+      "proj-aria-desc": "Una compañera de estudio con la que hablas. Aria escucha y responde en voz alta con Gemini Live, mira la ventana que compartes y llena una pizarra con una veintena de tipos de tarjeta interactiva: pasos resueltos, superficies 3D, circuitos que conducen, algoritmos sobre datos reales, protocolos como pequeñas películas y una placa PIC18F4321 que ejecuta tu ensamblador en un simulador. El modo Profesora explica y comprueba que lo sigues; el modo Estudio te pregunta a ti. Entra con MultiTarget, así que conoce tus asignaturas, apuntes y calendario, y Claude o ChatGPT pueden dibujar en la misma pizarra a través de MCP. Beta privada, abierta a usuarios de MultiTarget.",
+      "proj-aria-watch": "Ver a Aria",
+      "proj-aria-access": "Beta privada · usuarios de MultiTarget",
+      "proj-nearhere-card": "Mi primer gran proyecto, programado a mano desde cero: una app en Python y Flet que usa IA para encontrar lugares sostenibles cerca de ti.",
+      "proj-nearhere-desc": "Mi primer gran proyecto y la primera app que programé a mano desde cero. Near Here es una app móvil en Python y Flet que usa IA para ayudarte a descubrir lugares sostenibles cercanos. La desarrollé como Trabajo de Investigación de Bachillerato (2024–2025).",
       "cert-english": "Inglés B2.2"
     },
     ca: {
@@ -171,12 +179,16 @@
       "proj-rodinguer-alt": "Rödinguer · Reconstrucció 3D del vehicle",
       "proj-rodinguer-card": "Inspecció de vehicles amb IA per a Rodi Motor Services, amb detecció de danys en 360°, reconstrucció 3D i certificats d’inspecció a Solana.",
       "proj-rodinguer-desc": "Projecte que vam desenvolupar en equip a la HackEPS 2026 per a Rodi Motor Services. Rödinguer llegeix els codis dels pneumàtics, detecta danys a la carrosseria a partir d’un vídeo de 360° i reconstrueix el vehicle en 3D amb Gaussian splatting. Vam guanyar el premi a la implementació de Solana. El projecte registra el hash de cada informe d’inspecció a la xarxa de proves de Solana.",
-      "proj-multitarget-alt": "Tauler de MultiTarget amb dades de demostració",
-      "proj-multitarget-card": "Horaris, entregues, notes i un assistent d’IA en una sola aplicació. Desenvolupada amb Jordi Portabella.",
-      "proj-multitarget-desc": "Assistent universitari que vaig desenvolupar amb Jordi Portabella. L’app Flutter agrupa horaris, entregues i notes i els sincronitza amb Moodle. L’assistent d’IA respon preguntes sobre les assignatures i pot fer servir eines d’un agent d’escriptori modular en .NET.",
+      "proj-multitarget-alt": "Inici, calendari i notes de MultiTarget al mòbil",
+      "proj-multitarget-card": "Entregues, horari, previsió de notes i notificacions de Moodle i la secretaria, en una sola app. Desenvolupada amb Jordi Portabella.",
+      "proj-multitarget-desc": "Assistent universitari que vaig desenvolupar amb Jordi Portabella i que ja es fa servir cada dia. L’app Flutter (iOS, Android i web) reuneix entregues, horaris, exàmens i notes de Moodle i de la secretaria. Calcula la previsió de cada assignatura segons l’esquema d’avaluació de la guia docent, et diu què et falta per aprovar i et deixa simular escenaris sense tocar les notes reals. Les notes i entregues noves arriben com a notificacions que obren la nota o la rúbrica exacta. Per darrere hi ha un backend Supabase autoallotjat, un servei de sincronització en Go amb limitador de peticions i circuit breaker per no saturar mai la universitat, un pont en Python amb un servidor MCP perquè Claude, ChatGPT o Aria llegeixin les teves assignatures, i un agent d’escriptori opcional en .NET.",
       "proj-aria-alt": "Pissarra interactiva d’Aria amb gràfics i codi",
-      "proj-aria-card": "Tutora per veu que dibuixa en una pissarra interactiva i fa servir les teves assignatures de MultiTarget com a context.",
-      "proj-aria-desc": "Tutora per veu amb Gemini Live. Aria pot veure una finestra compartida i explicar conceptes en una pissarra interactiva amb gràfics, circuits i execució de codi pas a pas. Es connecta amb MultiTarget per incorporar les teves assignatures, apunts i calendari a la sessió.",
+      "proj-aria-card": "Tutora per veu que explica en una pissarra: gràfics, superfícies 3D, circuits, algorismes i codi que s’executen mentre parla.",
+      "proj-aria-desc": "Una companya d’estudi amb qui parles. L’Aria escolta i respon en veu alta amb Gemini Live, mira la finestra que comparteixes i omple una pissarra amb una vintena de tipus de targeta interactiva: passos resolts, superfícies 3D, circuits que condueixen, algorismes sobre dades reals, protocols com a petites pel·lícules i una placa PIC18F4321 que executa el teu assemblador en un simulador. El mode Professora explica i comprova que ho segueixes; el mode Estudi et pregunta a tu. Entra amb MultiTarget, així que coneix les teves assignatures, apunts i calendari, i Claude o ChatGPT poden dibuixar a la mateixa pissarra a través de MCP. Beta privada, oberta als usuaris de MultiTarget.",
+      "proj-aria-watch": "Mira l’Aria",
+      "proj-aria-access": "Beta privada · usuaris de MultiTarget",
+      "proj-nearhere-card": "El meu primer gran projecte, programat a mà des de zero: una app en Python i Flet que fa servir IA per trobar llocs sostenibles a prop teu.",
+      "proj-nearhere-desc": "El meu primer gran projecte i la primera app que vaig programar a mà des de zero. Near Here és una app mòbil en Python i Flet que fa servir IA per ajudar-te a descobrir llocs sostenibles a prop. La vaig desenvolupar com a Treball de Recerca de Batxillerat (2024–2025).",
       "cert-english": "Anglès B2.2"
     }
   };
@@ -1190,5 +1202,30 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeLightbox();
     });
+  })();
+
+  // ── Card videos: play only while on screen ───────────────────
+  // They load nothing until seen, pause when scrolled away and stay on their
+  // poster for anyone who prefers reduced motion.
+  (function () {
+    const videos = document.querySelectorAll('video[data-autoplay]');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!videos.length || !('IntersectionObserver' in window)) {
+      if (!still.matches) videos.forEach(v => { v.preload = 'auto'; v.play().catch(() => {}); });
+      return;
+    }
+    const play = v => { if (!still.matches && v.dataset.visible === '1') v.play().catch(() => {}); };
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        target.dataset.visible = isIntersecting ? '1' : '';
+        if (isIntersecting) play(target); else target.pause();
+      });
+    }, { threshold: 0.25 });
+    videos.forEach(v => {
+      // A new source (AlVolant's video changes with the language) resumes if the card is in view.
+      v.addEventListener('emptied', () => play(v));
+      obs.observe(v);
+    });
+    still.addEventListener?.('change', () => videos.forEach(v => (still.matches ? v.pause() : play(v))));
   })();
 })();

@@ -381,8 +381,8 @@
             <span class="title-text">Rödinguer/</span>
           </div>
           <div class="project-award-banner" data-i18n="proj-rodinguer-award">🏆 Winner MLH — Rodi HackEPS 2026</div>
-          <div class="project-img">
-            <img class="project-screenshot" loading="lazy" src="src/rodinguer-gh-vehicle.webp" alt="Rödinguer · Vehicle inspection dashboard" />
+          <div class="project-img project-preview-video">
+            <video class="project-screenshot" data-autoplay src="src/rodinguer-render-card.mp4" poster="src/rodinguer-render-card.webp" muted loop playsinline preload="none" aria-label="Rödinguer · the car being reconstructed in 3D from a 360° video"></video>
           </div>
           <div class="win-body">
             <h3 class="project-name">Rödinguer</h3>
@@ -509,7 +509,7 @@
           <span class="title-text">AlVolant/</span>
         </div>
         <div class="project-img">
-          <video class="project-screenshot" src="alvolant/videos/alvolant-presentacio-en.mp4" poster="src/alvolant-cover.webp" autoplay loop muted playsinline style="display:block; object-fit:cover; width: calc(100% - 24px); height: calc(100% - 24px);"></video>
+          <video class="project-screenshot" data-autoplay src="alvolant/videos/alvolant-presentacio-en.mp4" poster="src/alvolant-cover.webp" loop muted playsinline preload="none" style="display:block; object-fit:cover; width: calc(100% - 24px); height: calc(100% - 24px);"></video>
           <div class="project-img-placeholder">
             <span class="pip-icon">🚌</span>
             <span class="pip-label">alvolant.mp4</span>
@@ -530,14 +530,12 @@
       </article>
 <article class="win-card project-win"
           data-modal-title="MultiTarget/"
-          data-modal-imgs="src/multitarget-home.webp,src/multitarget-calendar.webp,src/multitarget-grades.webp"
-          data-modal-videos="src/multitarget-demo.mp4"
-          data-modal-poster="src/multitarget-home.webp"
+          data-modal-imgs="src/multitarget-home.webp,src/multitarget-calendar.webp,src/multitarget-grades.webp,src/multitarget-subject.webp,src/multitarget-simulator.webp,src/multitarget-inbox.webp"
           data-modal-name="MultiTarget"
           data-modal-img="src/multitarget-home.webp"
-          data-modal-desc="University companion I built with Jordi Portabella. The Flutter app brings class schedules, deadlines and grades together and syncs them with Moodle. Its AI assistant answers questions about your courses and can use tools exposed by a modular .NET desktop agent."
+          data-modal-desc="University companion I built with Jordi Portabella, already in daily use. The Flutter app (iOS, Android and web) gathers deliveries, timetables, exams and grades from Moodle and the secretary’s office. It forecasts each subject’s grade from the course guide’s evaluation scheme, tells you what you still need to pass and lets you simulate scenarios without touching the real grades. New grades and deadlines arrive as push notifications that open the exact grade or rubric. Behind it run a self-hosted Supabase backend, a Go sync service with rate limiting and a circuit breaker so the university is never flooded, a Python bridge with an MCP server that lets Claude, ChatGPT or Aria read your courses, and an optional .NET desktop agent."
           data-i18n-desc="proj-multitarget-desc"
-          data-modal-tags="Flutter,.NET,Supabase,Moodle">
+          data-modal-tags="Flutter,Go,Supabase,MCP">
           <div class="title-bar">
             <div class="dots" aria-hidden="true">
               <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
@@ -545,15 +543,15 @@
             <span class="title-text">MultiTarget/</span>
           </div>
           <div class="project-img project-preview-multitarget">
-            <img class="project-phone-shot" loading="lazy" src="src/multitarget-home.webp" width="440" height="920" alt="MultiTarget · Inici al mòbil" />
-            <img class="project-phone-shot" loading="lazy" src="src/multitarget-calendar.webp" width="440" height="920" alt="MultiTarget · Calendari al mòbil" />
-            <img class="project-phone-shot" loading="lazy" src="src/multitarget-grades.webp" width="440" height="920" alt="MultiTarget · Notes al mòbil" />
+            <img class="project-phone-shot" loading="lazy" src="src/multitarget-home.webp" width="520" height="1126" alt="MultiTarget · Home with the week's agenda" />
+            <img class="project-phone-shot" loading="lazy" src="src/multitarget-calendar.webp" width="520" height="1126" alt="MultiTarget · Calendar" />
+            <img class="project-phone-shot" loading="lazy" src="src/multitarget-grades.webp" width="520" height="1126" alt="MultiTarget · Grades with the year's forecast" />
           </div>
           <div class="win-body">
             <h3 class="project-name">MultiTarget</h3>
-            <p class="project-desc" data-i18n="proj-multitarget-card">Class schedules, deadlines, grades and an AI assistant in one app. Built with Jordi Portabella.</p>
+            <p class="project-desc" data-i18n="proj-multitarget-card">Deadlines, timetable, grade forecasts and push notifications from Moodle and the secretary’s office, in one app. Built with Jordi Portabella.</p>
             <div class="tag-list">
-              <span class="tag">Flutter</span><span class="tag">.NET</span><span class="tag">Supabase</span><span class="tag">Moodle</span>
+              <span class="tag">Flutter</span><span class="tag">Go</span><span class="tag">Supabase</span><span class="tag">MCP</span>
             </div>
             <div class="project-actions">
               <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
@@ -563,14 +561,14 @@
 
 <article class="win-card project-win"
           data-modal-title="Aria/"
+          data-modal-video="src/aria-tour.mp4"
+          data-modal-poster="src/aria-tour.webp"
           data-modal-imgs="src/aria-board.webp,src/aria-pic.webp,src/aria-circuit.webp,src/aria-surface.webp"
-          data-modal-videos="src/aria-tutor.mp4,src/aria-quicksort.mp4"
           data-modal-name="Aria"
           data-modal-img="src/aria-board.webp"
-          data-modal-desc="A voice tutor powered by Gemini Live. Aria can see a shared window and explain concepts on an interactive board with graphs, circuits and step-by-step code execution. It uses MultiTarget to bring your subjects, notes and calendar into the session."
+          data-modal-desc="A study companion you talk to. Aria listens and answers out loud with Gemini Live, looks at the window you share and fills a board with about twenty kinds of interactive card: worked steps, 3D surfaces, circuits that conduct, algorithms running on real data, protocols as short films and a PIC18F4321 board that runs your assembly in a simulator. Teacher mode explains and checks you follow; Study mode asks the questions. She signs in with MultiTarget, so she knows your subjects, notes and calendar, and Claude or ChatGPT can draw on the same board through MCP. Private beta, open to MultiTarget users."
           data-i18n-desc="proj-aria-desc"
-          data-modal-tags="TypeScript,Bun,Gemini Live,MCP"
-          data-modal-link="https://aria.alvolant.me/demo">
+          data-modal-tags="TypeScript,Bun,Gemini Live,MCP">
           <div class="title-bar">
             <div class="dots" aria-hidden="true">
               <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
@@ -578,17 +576,17 @@
             <span class="title-text">Aria/</span>
           </div>
           <div class="project-img project-preview-aria">
-            <img class="project-screenshot" loading="lazy" src="src/aria-board.webp" width="1440" height="900" alt="Aria's interactive whiteboard with graphs and code" data-i18n-alt="proj-aria-alt" />
+            <video class="project-screenshot" data-autoplay src="src/aria-card.mp4" poster="src/aria-card.webp" muted loop playsinline preload="none" aria-label="Aria's board filling in: worked steps, quicksort, Dijkstra, a Fourier series and an orbit"></video>
           </div>
           <div class="win-body">
             <h3 class="project-name">Aria</h3>
-            <p class="project-desc" data-i18n="proj-aria-card">A voice tutor that draws on an interactive whiteboard and uses your MultiTarget courses for context.</p>
+            <p class="project-desc" data-i18n="proj-aria-card">A voice tutor who explains at a whiteboard: plots, 3D surfaces, circuits, algorithms and code that run live while she talks.</p>
             <div class="tag-list">
               <span class="tag">TypeScript</span><span class="tag">Bun</span><span class="tag">Gemini Live</span><span class="tag">MCP</span>
             </div>
             <div class="project-actions">
-              <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="project-details">Details</button>
-              <a href="https://aria.alvolant.me/demo" target="_blank" rel="noopener" class="project-link" data-i18n="project-demo">Open demo ↗</a>
+              <button type="button" class="project-open" aria-haspopup="dialog" data-i18n="proj-aria-watch">Watch Aria</button>
+              <span class="project-note" data-i18n="proj-aria-access">Private beta · MultiTarget users</span>
             </div>
           </div>
         </article>
@@ -765,7 +763,8 @@
         data-modal-imgalt="Near Here app screenshots"
         data-modal-imgfile="nearhere.png"
         data-modal-name="Near-Here"
-        data-modal-desc="Mobile app built with Python and Flet that helps you discover nearby sustainable places using AI. My first step into programming, developed as my High School Research Project 2024–2025."
+        data-modal-desc="My first big project, and the first app I wrote by hand from scratch. Near Here is a mobile app in Python and Flet that uses AI to help you discover sustainable places nearby. I built it as my High School Research Project (2024–2025)."
+        data-i18n-desc="proj-nearhere-desc"
         data-modal-tags="Python,Flet,AI"
         data-modal-link="https://github.com/mtorregrosadev/Near-Here"
         data-modal-linklabel="View on GitHub"
@@ -785,7 +784,7 @@
         </div>
         <div class="win-body">
           <h3 class="project-name">Near-Here</h3>
-          <p class="project-desc">Mobile app built with Python and Flet that helps you discover nearby sustainable places using AI.</p>
+          <p class="project-desc" data-i18n="proj-nearhere-card">My first big project, written by hand from scratch: a Python and Flet app that uses AI to find sustainable places near you.</p>
           <div class="tag-list">
             <span class="tag">Python</span><span class="tag">Flet</span><span class="tag">AI</span>
           </div>

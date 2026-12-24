@@ -922,7 +922,16 @@ body {
   box-shadow: 3px 5px 10px #252b2526;
 }
 .project-preview-aria { aspect-ratio: 4 / 3; }
-.project-preview-aria .project-screenshot { object-fit: contain; }
+.project-preview-aria .project-screenshot { object-fit: contain; background: #f4f2ee; }
+/* Rödinguer's reconstruction fills the frame; its dark backdrop continues past the edges. */
+.project-feature .project-preview-video .project-screenshot { object-fit: cover; background: #141a19; }
+.project-note {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--ink);
+  opacity: 0.72;
+  align-self: center;
+}
 
 @media (max-width: 760px) {
   .projects-other { grid-template-columns: repeat(2, minmax(0, 1fr)); }
