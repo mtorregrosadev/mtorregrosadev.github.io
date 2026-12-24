@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<style>
+  .proto-cap { font: 12px/1.4 var(--font-sans, system-ui); color: var(--muted-foreground, #777); margin: 0 0 6px; }
+  .stage-box { width: 100%; overflow: hidden; border-radius: var(--radius, 8px); border: 1px solid var(--border, #ccc); }
+  #stage {
+    --sage: #CBDABD; --forest: #2F6B49; --cream: #FBF8F0; --ink: #14291D; --pink: #F59DBE; --pink-d: #D6477F; --gray3: #7B8573; --term: #7AC47F;
+    width: 1440px; height: 780px; position: relative; overflow: hidden; transform-origin: 0 0; user-select: none; -webkit-user-select: none;
+    background-color: var(--sage);
+    background-image: radial-gradient(circle at 50% 44%, rgba(251,248,240,.55) 0, rgba(251,248,240,0) 44%),
+      linear-gradient(rgba(20,41,29,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(20,41,29,.05) 1px, transparent 1px);
+    background-size: auto, 24px 24px, 24px 24px;
+    color: var(--ink); font-family: 'Share Tech Mono', monospace;
+  }
+  .nav { position: absolute; top: 0; left: 0; right: 0; height: 44px; background: var(--cream); border-bottom: 3px solid var(--ink); display: flex; align-items: center; padding: 0 28px; gap: 34px; font-size: 14px; z-index: 6; }
+  .nav b { font-weight: 400; display: flex; gap: 8px; align-items: center; }
+  .nav b i { display: inline-flex; align-items: center; padding: 4px 5px; background: var(--ink); color: var(--pink); }
+  .nav b i svg { height: 10px; width: 16px; display: block; }
+  .nav .links { margin: 0 auto; display: flex; gap: 32px; }
+
+  /* ── drawing surface: 480 × 244 fat pixels, 3 px each, aligned to the 24 px grid ── */
+  #paint, #overlay { position: absolute; left: 0; top: 48px; width: 1440px; height: 732px; image-rendering: crisp-edges; image-rendering: pixelated; }
+  #paint { z-index: 1; touch-action: none; }
+  #overlay { z-index: 1; pointer-events: none; }
+
+  /* ── hero text, kept legible over any doodle ── */
+  .hero { position: absolute; left: 50%; top: 48px; height: 626px; transform: translateX(-50%); width: 720px; z-index: 3;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+  .hero > * { pointer-events: auto; }
+  .halo { position: relative; isolation: isolate; }
+  .halo::before { content: ''; position: absolute; inset: -3px -12px; z-index: -1; background: var(--cream); opacity: .78; filter: blur(6px); border-radius: 40px; }
+  .eyebrow { color: var(--forest); letter-spacing: .12em; font-size: 15px; margin: 0 0 20px; }
+  .eyebrow::after { content: none; }
+  .eyebrow b { color: var(--pink-d); font-weight: 400; }
+  .mark { margin: 0 0 26px; padding: 16px 20px; background: var(--ink); color: var(--pink); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--pink); }
+  .mark svg { display: block; height: 48px; width: auto; aspect-ratio: 8 / 5; }
+  .mark .cur-px { animation: blink 1s step-end infinite; }
+  .name { font-family: 'Press Start 2P', monospace; font-weight: 400; font-size: 34px; line-height: 1.7; text-shadow: 3px 3px 0 var(--pink), 0 0 6px var(--cream), 0 0 12px var(--cream), 0 0 18px var(--cream); margin: 0 0 22px; white-space: nowrap; }
+  .role { color: var(--forest); font-size: 18px; letter-spacing: .06em; margin: 0 0 18px; }
+  .tag { color: var(--gray3); font-size: 16px; margin: 0 0 38px; max-width: 640px; }
+  .cta { display: flex; gap: 14px; }
+  .btn { font-size: 14px; padding: 14px 28px; border: 2px solid var(--ink); background: var(--forest); color: var(--cream); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; }
+  .btn.o { background: var(--cream); color: var(--ink); }
+  .term { margin: 26px 0 0; font-size: 14px; color: var(--forest); }
+  .cur { display: inline-block; width: 9px; height: 15px; background: var(--pink-d); vertical-align: text-bottom; margin-left: 2px; animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ── palettes ── */
+  .win { position: absolute; z-index: 5; background: var(--cream); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); animation: pop .42s steps(5) both; }
+  #w-pat { animation-delay: .15s; }
+  @keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+  .tb { height: 24px; display: flex; align-items: center; gap: 8px; padding: 0 6px; cursor: grab; touch-action: none;
+    background: repeating-linear-gradient(180deg, #2F6B49 0 2px, #245539 2px 4px); border-bottom: 3px solid var(--ink); }
+  .tb:active { cursor: grabbing; }
+  .tb .close { width: 11px; height: 11px; background: var(--cream); border: 2px solid var(--ink); flex: none; }
+  .tb em { margin-left: auto; font-style: normal; font-family: 'Press Start 2P', monospace; font-size: 8px; color: var(--pink); background: var(--ink); border: 1px solid var(--pink-d); padding: 3px 6px; }
+  button { font: inherit; color: inherit; }
+
+  .tools { display: grid; grid-template-columns: 48px 48px; gap: 2px; padding: 2px; background: var(--ink); }
+  .tools button { width: 48px; height: 42px; border: 0; padding: 0; background: var(--cream); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+  .tools button:hover { background: #efe8d6; }
+  .tools button.on { background: var(--ink); color: var(--cream); box-shadow: inset 0 0 0 2px var(--pink-d); }
+  .tools button:active, .tools button.press { background: var(--pink); color: var(--ink); }
+  .tools svg { width: 32px; height: 32px; display: block; }
+  .lws { display: flex; flex-direction: column; gap: 2px; padding: 6px 6px 7px; border-top: 3px solid var(--ink); }
+  .lws button { height: 20px; border: 2px solid transparent; background: transparent; padding: 0; display: grid; place-items: center; cursor: pointer; }
+  .lws button i { display: block; width: 62px; background: var(--ink); }
+  .lws button.on { border-color: var(--ink); background: var(--pink); }
+
+  #w-pat .pbody { display: flex; align-items: center; gap: 12px; padding: 8px 10px; }
+  #pv { width: 72px; height: 36px; border: 3px solid var(--ink); image-rendering: pixelated; display: block; background: var(--cream); }
+  .pats { display: flex; gap: 5px; }
+  .pats button { padding: 0; border: 2px solid var(--ink); background: var(--cream); cursor: pointer; line-height: 0; }
+  .pats canvas { width: 36px; height: 24px; image-rendering: pixelated; display: block; }
+  .pats button.on { outline: 3px solid var(--pink-d); outline-offset: 1px; }
+  .pats button:hover { transform: translateY(-2px); }
+  .sep { width: 2px; align-self: stretch; background: repeating-linear-gradient(180deg, var(--ink) 0 3px, transparent 3px 6px); }
+  .cols { display: flex; gap: 7px; }
+  .cols button { width: 24px; height: 24px; border: 2px solid var(--ink); padding: 0; cursor: pointer; }
+  .cols button.on { box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--ink); }
+  .save { font-size: 13px; padding: 7px 13px; border: 2px solid var(--ink); background: var(--forest); color: var(--cream); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; }
+  .save:active { transform: translate(3px, 3px); box-shadow: none; }
+
+  /* ── the ghost hand ── */
+  #ghost { position: absolute; left: 0; top: 0; z-index: 8; pointer-events: none; opacity: 0; transition: opacity .3s steps(3); }
+  #ghost.on { opacity: 1; }
+  #ghost img { display: block; width: 48px; height: 48px; image-rendering: pixelated; }
+  #ghost.down img { transform: translate(2px, 2px); }
+  #ghost span { position: absolute; left: 40px; top: 40px; font-size: 11px; letter-spacing: .08em; color: var(--cream); background: var(--ink); padding: 2px 5px; white-space: nowrap; }
+
+  .hint { position: absolute; z-index: 5; left: 40px; font-size: 15px; background: var(--cream); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 8px 12px; white-space: nowrap; opacity: 0; pointer-events: none; }
+  .hint::before { content: ''; position: absolute; left: 26px; top: -15px; border: 6px solid transparent; border-bottom: 9px solid var(--ink); }
+  .hint b { color: var(--pink-d); font-weight: 400; }
+  .hint .k { display: inline-block; width: 8px; height: 14px; background: var(--pink-d); vertical-align: text-bottom; margin-left: 4px; animation: blink 1s step-end infinite; }
+  .hint.on { animation: pop .42s steps(5) forwards; }
+  .hint.still { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .win, .hint.on { animation: none; opacity: 1; } .mark .cur-px, .cur, .hint .k { animation: none; } }
+</style></head>
+<body>
+<p class="proto-cap">Prototip a escala (escriptori de 1440 px). Una mà fantasma dibuixa sola; clica al fons per agafar-li el llapis. Ctrl+Z desfà, doble clic a la goma ho esborra tot.</p>
+<div class="stage-box" id="box">
+  <div id="stage">
+    <div class="nav"><b><i><svg viewBox="0 0 8 5" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1" fill="currentColor"/><rect x="1" y="1" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="1" height="1" fill="currentColor"/><rect x="1" y="3" width="1" height="1" fill="currentColor"/><rect x="0" y="4" width="1" height="1" fill="currentColor"/><rect x="3" y="4" width="4" height="1" fill="currentColor"/></svg></i>mtorregrosa.is-a.dev</b><div class="links"><span>Sobre mi</span><span>Habilitats</span><span>Experiència</span><span>Projectes</span><span>Contacte</span></div><span>EN ES CA</span></div>
+
+    <canvas id="paint"></canvas>
+    <canvas id="overlay"></canvas>
+
+    <div class="hero">
+      <p class="eyebrow halo"><b>&gt; </b>Hola, soc</p>
+      <div class="mark"><svg viewBox="0 0 8 5" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1" fill="currentColor"/><rect x="1" y="1" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="1" height="1" fill="currentColor"/><rect x="1" y="3" width="1" height="1" fill="currentColor"/><rect x="0" y="4" width="1" height="1" fill="currentColor"/><rect class="cur-px" x="3" y="4" width="4" height="1" fill="currentColor"/></svg></div>
+      <h1 class="name">Marc Lumbreras</h1>
+      <p class="role halo">// Junior Developer · Estudiant de CS</p>
+      <p class="tag halo">Construeixo coses que solucionen problemes reals — d'apps d'IA a premis en hackathons.</p>
+      <div class="cta"><span class="btn" id="cta">Veure projectes ↓</span><span class="btn o">Contactar</span></div>
+      <p class="term halo">&gt; print('Ready for new challenges')<span class="cur"></span></p>
+    </div>
+
+    <div class="win" id="w-tools" style="left:40px;top:96px">
+      <div class="tb"><span class="close"></span><em>eines</em></div>
+      <div class="tools" id="tools"></div>
+      <div class="lws" id="lws"></div>
+    </div>
+
+    <div class="win" id="w-pat" style="left:300px;top:664px">
+      <div class="tb"><span class="close"></span><em>patrons</em></div>
+      <div class="pbody">
+        <canvas id="pv" width="24" height="12" title="pinzell actual"></canvas>
+        <div class="pats" id="pats"></div>
+        <div class="sep"></div>
+        <div class="cols" id="cols"></div>
+        <div class="sep"></div>
+        <button class="save" id="save" title="baixa el dibuix com a PNG">Desa</button>
+      </div>
+    </div>
+
+    <div class="hint" id="hint"><b>&gt;</b> ara et toca: tria una eina i dibuixa<span class="k"></span></div>
+    <div id="ghost"><img id="ghost-img" alt=""><span>mà fantasma</span></div>
+  </div>
+</div>
+<script>
+(() => {
+  const S = 1440, SH = 780, FAT = 3, TOP = 48, CW = 480, CH = 244;
+  const $ = s => document.querySelector(s);
+  const box = $('#box'), stage = $('#stage');
+  let k = 1;
+  const fit = () => { k = box.clientWidth / S; stage.style.transform = `scale(${k})`; box.style.height = (SH * k) + 'px'; };
+  fit(); addEventListener('resize', fit);
+  const FAST = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── seeded randomness, so the auto-doodle looks the same every visit ──
+  let seed = 20261224;
+  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  // ── raster primitives, shared by the tools and the icons ──
+  const line = (x0, y0, x1, y1, plot) => {
+    x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+    const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+    let err = dx + dy;
+    for (;;) { plot(x0, y0); if (x0 === x1 && y0 === y1) break; const e2 = 2 * err; if (e2 >= dy) { err += dy; x0 += sx; } if (e2 <= dx) { err += dx; y0 += sy; } }
+  };
+  const rect = (x0, y0, x1, y1, plot) => { line(x0, y0, x1, y0, plot); line(x1, y0, x1, y1, plot); line(x1, y1, x0, y1, plot); line(x0, y1, x0, y0, plot); };
+  const fillRect = (x0, y0, x1, y1, plot) => { for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) for (let x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) plot(x, y); };
+  const ellipse = (x0, y0, x1, y1, plot, from = 0, to = 1) => {
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = Math.abs(x1 - x0) / 2, ry = Math.abs(y1 - y0) / 2;
+    const n = Math.max(12, Math.ceil((rx + ry) * 2 * (to - from)));
+    let px, py;
+    for (let i = 0; i <= n; i++) {
+      const a = (from + (to - from) * i / n) * Math.PI * 2, x = Math.round(cx + rx * Math.cos(a)), y = Math.round(cy + ry * Math.sin(a));
+      if (i) line(px, py, x, y, plot); else plot(x, y);
+      px = x; py = y;
+    }
+  };
+  const polyFill = (pts, plot) => {
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    for (let y = Math.min(...ys); y <= Math.max(...ys); y++) for (let x = Math.min(...xs); x <= Math.max(...xs); x++) {
+      let inside = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const [xi, yi] = pts[i], [xj, yj] = pts[j];
+        if ((yi > y + .5) !== (yj > y + .5) && x + .5 < (xj - xi) * (y + .5 - yi) / (yj - yi) + xi) inside = !inside;
+      }
+      if (inside) plot(x, y);
+    }
+  };
+
+  // ── original 16 × 16 tool icons, drawn with the same primitives ──
+  const ICONS = {
+    pencil: g => { g.L(4, 9, 11, 2); g.L(6, 11, 13, 4); g.L(11, 2, 13, 4); g.L(9, 4, 11, 6); g.L(10, 3, 12, 5); g.L(4, 9, 2, 13); g.L(6, 11, 2, 13); g.D(3, 12); g.D(2, 13); g.D(3, 11); g.D(4, 12); },
+    brush: g => { g.L(14, 1, 9, 6); g.L(15, 2, 10, 7); g.D(15, 1); g.F(8, 6, 9, 7); g.D(10, 8); g.P([[8, 7], [10, 9], [7, 13], [2, 15], [3, 11]]); },
+    spray: g => { g.R(2, 7, 8, 15); g.F(2, 7, 8, 9); g.F(3, 12, 7, 12); g.R(4, 4, 6, 6); g.D(7, 5); g.D(8, 5); [[11, 3], [13, 5], [12, 1], [14, 2], [11, 7], [14, 7], [15, 4]].forEach(([x, y]) => g.D(x, y)); },
+    eraser: g => { g.R(1, 8, 11, 14); g.L(1, 8, 4, 5); g.L(4, 5, 14, 5); g.L(14, 5, 11, 8); g.L(14, 5, 14, 11); g.L(14, 11, 11, 14); g.L(5, 8, 5, 14); g.L(5, 8, 8, 5); g.F(1, 8, 5, 14); g.P([[1, 8], [4, 5], [8, 5], [5, 8]]); },
+    line: g => { g.L(2, 13, 13, 2); g.F(1, 13, 2, 14); g.F(13, 1, 14, 2); },
+    rect: g => { g.R(1, 3, 14, 12); g.R(2, 4, 13, 11); },
+    ellipse: g => { g.E(1, 2, 14, 13); g.E(2, 3, 13, 12); },
+    bucket: g => { g.PL([[1, 7], [6, 2], [12, 8], [7, 13], [1, 7]]); g.P([[1, 7], [4, 4], [10, 10], [7, 13]]); g.L(6, 2, 3, 0); g.L(3, 0, 0, 3); g.L(0, 3, 1, 7); g.D(13, 9); g.D(13, 10); g.D(14, 11); g.F(12, 14, 15, 15); g.D(14, 12); },
+    undo: g => { g.PL([[3, 6], [10, 6], [12, 7], [13, 9], [12, 11], [10, 12], [5, 12]]); g.PL([[3, 7], [10, 7]]); g.L(3, 6, 6, 3); g.L(3, 7, 6, 10); g.L(4, 6, 6, 4); g.L(4, 7, 6, 9); },
+    clear: g => { g.PL([[3, 1], [10, 1], [12, 3], [12, 14], [3, 14], [3, 1]]); g.L(10, 1, 10, 3); g.L(10, 3, 12, 3); g.L(5, 5, 10, 11); g.L(6, 5, 10, 10); g.L(10, 5, 5, 11); g.L(10, 6, 6, 10); },
+    cross: g => { g.L(7, 0, 7, 5); g.L(7, 9, 7, 15); g.L(0, 7, 5, 7); g.L(9, 7, 15, 7); },
+  };
+  const bits = draw => {
+    const b = new Uint8Array(256), plot = (x, y) => { if (x >= 0 && y >= 0 && x < 16 && y < 16) b[y * 16 + x] = 1; };
+    draw({
+      L: (a, c, d, e) => line(a, c, d, e, plot), R: (a, c, d, e) => rect(a, c, d, e, plot), F: (a, c, d, e) => fillRect(a, c, d, e, plot),
+      E: (a, c, d, e) => ellipse(a, c, d, e, plot), D: (x, y) => plot(x, y),
+      PL: pts => pts.slice(1).forEach((q, i) => line(pts[i][0], pts[i][1], q[0], q[1], plot)),
+      P: pts => { polyFill(pts, plot); pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; line(p[0], p[1], q[0], q[1], plot); }); },
+    });
+    return b;
+  };
+  const runs = (b, fill) => {
+    let s = '';
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16;) {
+      if (!b[y * 16 + x]) { x++; continue; }
+      let x2 = x; while (x2 < 16 && b[y * 16 + x2]) x2++;
+      s += `<rect x="${x}" y="${y}" width="${x2 - x}" height="1" fill="${fill}"/>`; x = x2;
+    }
+    return s;
+  };
+  const iconSVG = b => `<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${runs(b, 'currentColor')}</svg>`;
+  const cursorOf = (b, hx, hy) => {
+    const o = new Uint8Array(256);
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (b[y * 16 + x]) for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const X = x + i, Y = y + j; if (X >= 0 && Y >= 0 && X < 16 && Y < 16) o[Y * 16 + X] = 1; }
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">${runs(o, '#FBF8F0')}${runs(b, '#14291D')}</svg>`;
+    return { url: 'data:image/svg+xml,' + encodeURIComponent(svg), hx, hy };
+  };
+  const B = Object.fromEntries(Object.entries(ICONS).map(([id, f]) => [id, bits(f)]));
+
+  const TOOLS = [
+    { id: 'pencil', name: 'llapis', hot: [2, 13] },
+    { id: 'brush', name: 'pinzell', hot: [3, 14] },
+    { id: 'spray', name: 'esprai', hot: [13, 4] },
+    { id: 'eraser', name: 'goma · doble clic: esborra-ho tot', hot: [6, 11] },
+    { id: 'line', name: 'línia', cur: 'cross', hot: [7, 7] },
+    { id: 'rect', name: 'rectangle', cur: 'cross', hot: [7, 7] },
+    { id: 'ellipse', name: 'el·lipse', cur: 'cross', hot: [7, 7] },
+    { id: 'bucket', name: 'galleda', hot: [14, 15] },
+    { id: 'undo', name: 'desfés (Ctrl+Z)', action: true },
+    { id: 'clear', name: 'esborra-ho tot', action: true },
+  ];
+  const CURS = {};
+  TOOLS.filter(t => !t.action).forEach(t => { CURS[t.id] = cursorOf(B[t.cur || t.id], t.hot[0], t.hot[1]); });
+
+  // ── classic-feel 8 × 8 patterns (original set) ──
+  const PATS = [
+    ['11111111', '11111111', '11111111', '11111111', '11111111', '11111111', '11111111', '11111111'],
+    ['11101110', '10111011', '11101110', '10111011', '11101110', '10111011', '11101110', '10111011'],
+    ['10101010', '01010101', '10101010', '01010101', '10101010', '01010101', '10101010', '01010101'],
+    ['10001000', '00000000', '00100010', '00000000', '10001000', '00000000', '00100010', '00000000'],
+    ['10000000', '00000000', '00000000', '00000000', '00001000', '00000000', '00000000', '00000000'],
+    ['11111111', '00000000', '00000000', '00000000', '11111111', '00000000', '00000000', '00000000'],
+    ['00000011', '00000110', '00001100', '00011000', '00110000', '01100000', '11000000', '10000001'],
+    ['11000000', '01100000', '00110000', '00011000', '00001100', '00000110', '00000011', '10000001'],
+    ['11111111', '10000000', '10000000', '10000000', '11111111', '00001000', '00001000', '00001000'],
+    ['11000011', '00100100', '00011000', '00000000', '11000011', '00100100', '00011000', '00000000'],
+    ['11111111', '10001000', '10001000', '10001000', '11111111', '10001000', '10001000', '10001000'],
+    ['00010000', '00101000', '01000100', '10000010', '01000100', '00101000', '00010000', '00000000'],
+  ].map(rows => rows.map(r => [...r].map(c => c === '1')));
+  const PAT_NAMES = ['ple', 'dens', 'escacs', 'punts', 'punts fins', 'ratlles', 'diagonal', 'diagonal inversa', 'maons', 'ones', 'quadrícula', 'rombes'];
+  const INKS = { ink: [20, 41, 29], forest: [47, 107, 73], pinkd: [214, 71, 127] };
+  const INK_NAMES = { ink: 'tinta', forest: 'bosc', pinkd: 'rosa' };
+
+  const state = { tool: 'pencil', pat: 0, color: 'ink', lw: 2 };
+
+  // ── buffers ──
+  const cv = $('#paint'), cx = cv.getContext('2d'), ovc = $('#overlay'), ox = ovc.getContext('2d');
+  [cv, ovc].forEach(c => { c.width = CW; c.height = CH; });
+  const img = cx.createImageData(CW, CH), ov = ox.createImageData(CW, CH);
+  let dirty = false, ovDirty = false;
+  const put = (buf, x, y, rgb) => {
+    if (x < 0 || y < 0 || x >= CW || y >= CH) return;
+    const i = (y * CW + x) * 4, d = buf.data;
+    if (rgb) { d[i] = rgb[0]; d[i + 1] = rgb[1]; d[i + 2] = rgb[2]; d[i + 3] = 255; } else { d[i] = d[i + 1] = d[i + 2] = d[i + 3] = 0; }
+  };
+  const solid = buf => (x, y) => put(buf, x, y, INKS[state.color]);
+  const patterned = buf => (x, y) => { if (PATS[state.pat][y & 7][x & 7]) put(buf, x, y, INKS[state.color]); };
+  const thick = plot => (x, y) => { const n = state.lw, o = (n - 1) >> 1; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) plot(x + i - o, y + j - o); };
+  const stamp = (plot, r) => (x, y) => { for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (i * i + j * j <= r * r + r * .8) plot(x + i, y + j); };
+  const erase = (x, y) => fillRect(x - 4, y - 4, x + 3, y + 3, (a, b) => put(img, a, b, null));
+  const sprayAt = (x, y, n) => { const plot = patterned(img); for (let i = 0; i < n; i++) { const a = rnd() * 6.2832, r = Math.sqrt(rnd()) * 10; plot(Math.round(x + Math.cos(a) * r), Math.round(y + Math.sin(a) * r)); } };
+  const fill = (sx, sy) => {
+    if (sx < 0 || sy < 0 || sx >= CW || sy >= CH) return;
+    const d = img.data, at = (sy * CW + sx) * 4, t0 = d[at], t1 = d[at + 1], t2 = d[at + 2], t3 = d[at + 3];
+    const same = q => { const i = q * 4; return d[i] === t0 && d[i + 1] === t1 && d[i + 2] === t2 && d[i + 3] === t3; };
+    const seen = new Uint8Array(CW * CH), stack = [sy * CW + sx], region = [];
+    seen[stack[0]] = 1;
+    while (stack.length) {
+      const p = stack.pop(), x = p % CW, y = (p / CW) | 0; region.push(p);
+      if (x > 0 && !seen[p - 1]) { seen[p - 1] = 1; if (same(p - 1)) stack.push(p - 1); }
+      if (x < CW - 1 && !seen[p + 1]) { seen[p + 1] = 1; if (same(p + 1)) stack.push(p + 1); }
+      if (y > 0 && !seen[p - CW]) { seen[p - CW] = 1; if (same(p - CW)) stack.push(p - CW); }
+      if (y < CH - 1 && !seen[p + CW]) { seen[p + CW] = 1; if (same(p + CW)) stack.push(p + CW); }
+    }
+    const rgb = INKS[state.color], pat = PATS[state.pat];
+    for (const p of region) { const x = p % CW, y = (p / CW) | 0; put(img, x, y, pat[y & 7][x & 7] ? rgb : null); }
+  };
+
+  // ── undo ──
+  const undoStack = [];
+  const pushUndo = () => { undoStack.push(img.data.slice()); if (undoStack.length > 15) undoStack.shift(); };
+  const undo = () => { const s = undoStack.pop(); if (s) { img.data.set(s); dirty = true; } };
+  const clearAll = () => { pushUndo(); img.data.fill(0); dirty = true; };
+
+  // ── tools ──
+  const SHAPES = ['line', 'rect', 'ellipse'];
+  let last = null, start = null;
+  const shape = (buf, a, b) => {
+    const plot = thick(solid(buf));
+    if (state.tool === 'line') line(a.x, a.y, b.x, b.y, plot);
+    else if (state.tool === 'rect') rect(a.x, a.y, b.x, b.y, plot);
+    else ellipse(a.x, a.y, b.x, b.y, plot);
+  };
+  const down = p => {
+    pushUndo(); last = p; start = p;
+    switch (state.tool) {
+      case 'pencil': put(img, p.x, p.y, INKS[state.color]); break;
+      case 'brush': stamp(patterned(img), state.lw + 1)(p.x, p.y); break;
+      case 'spray': sprayAt(p.x, p.y, 14); break;
+      case 'eraser': erase(p.x, p.y); break;
+      case 'bucket': fill(p.x, p.y); last = null; break;
+      default: ov.data.fill(0); shape(ov, p, p); ovDirty = true;
+    }
+    dirty = true;
+  };
+  const move = p => {
+    if (!last) return;
+    switch (state.tool) {
+      case 'pencil': line(last.x, last.y, p.x, p.y, solid(img)); break;
+      case 'brush': line(last.x, last.y, p.x, p.y, stamp(patterned(img), state.lw + 1)); break;
+      case 'spray': { const n = Math.max(1, Math.ceil(Math.hypot(p.x - last.x, p.y - last.y) / 3)); for (let i = 1; i <= n; i++) sprayAt(last.x + (p.x - last.x) * i / n, last.y + (p.y - last.y) * i / n, 12); break; }
+      case 'eraser': line(last.x, last.y, p.x, p.y, erase); break;
+      default: ov.data.fill(0); shape(ov, start, p); ovDirty = true;
+    }
+    last = p; dirty = true;
+  };
+  const up = p => {
+    if (SHAPES.includes(state.tool) && start) { ov.data.fill(0); ovDirty = true; shape(img, start, p || last || start); dirty = true; }
+    last = null; start = null;
+  };
+
+  // ── UI ──
+  const toolsEl = $('#tools'), lwsEl = $('#lws'), patsEl = $('#pats'), colsEl = $('#cols'), ghost = $('#ghost'), ghostImg = $('#ghost-img');
+  TOOLS.forEach(t => {
+    const b = document.createElement('button');
+    b.dataset.tool = t.id; b.title = t.name; b.setAttribute('aria-label', t.name); b.innerHTML = iconSVG(B[t.id]);
+    b.addEventListener('click', () => (t.action ? (t.id === 'undo' ? undo() : clearAll()) : selectTool(t.id)));
+    if (t.id === 'eraser') b.addEventListener('dblclick', clearAll);
+    toolsEl.appendChild(b);
+  });
+  [1, 2, 3].forEach(n => {
+    const b = document.createElement('button');
+    b.dataset.lw = n; b.title = `gruix ${n}`; b.innerHTML = `<i style="height:${n * 3}px"></i>`;
+    b.addEventListener('click', () => selectLw(n)); lwsEl.appendChild(b);
+  });
+  const drawPat = (c, i, rgb) => {
+    const g = c.getContext('2d'), id = g.createImageData(c.width, c.height);
+    for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+      const j = (y * c.width + x) * 4, on = PATS[i][y & 7][x & 7];
+      id.data.set(on ? [...rgb, 255] : [251, 248, 240, 255], j);
+    }
+    g.putImageData(id, 0, 0);
+  };
+  PATS.forEach((_, i) => {
+    const b = document.createElement('button'), c = document.createElement('canvas');
+    c.width = 12; c.height = 8; drawPat(c, i, INKS.ink);
+    b.dataset.pat = i; b.title = 'patró: ' + PAT_NAMES[i]; b.appendChild(c);
+    b.addEventListener('click', () => selectPat(i)); patsEl.appendChild(b);
+  });
+  Object.entries(INKS).forEach(([key, rgb]) => {
+    const b = document.createElement('button');
+    b.dataset.col = key; b.title = 'color: ' + INK_NAMES[key]; b.style.background = `rgb(${rgb})`;
+    b.addEventListener('click', () => selectCol(key)); colsEl.appendChild(b);
+  });
+  const pv = $('#pv');
+  const refreshPreview = () => drawPat(pv, state.pat, INKS[state.color]);
+  function selectTool(id) {
+    state.tool = id;
+    toolsEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tool === id));
+    const c = CURS[id];
+    cv.style.cursor = `url("${c.url}") ${c.hx * 2} ${c.hy * 2}, crosshair`;
+    ghostImg.src = c.url; ghost.hx = c.hx * 3; ghost.hy = c.hy * 3; place();
+  }
+  function selectLw(n) { state.lw = n; lwsEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.lw === n)); }
+  function selectPat(i) { state.pat = i; patsEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.pat === i)); refreshPreview(); }
+  function selectCol(key) { state.color = key; colsEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.col === key)); refreshPreview(); }
+
+  $('#save').addEventListener('click', () => {
+    const c = document.createElement('canvas'); c.width = CW * FAT; c.height = CH * FAT;
+    const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+    g.fillStyle = '#CBDABD'; g.fillRect(0, 0, c.width, c.height); g.drawImage(cv, 0, 0, c.width, c.height);
+    const a = document.createElement('a'); a.download = 'dibuix.png'; a.href = c.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  // ── pointer drawing ──
+  const toFat = e => { const r = stage.getBoundingClientRect(); return { x: Math.floor((e.clientX - r.left) / k / FAT), y: Math.floor(((e.clientY - r.top) / k - TOP) / FAT) }; };
+  let sprayTimer = 0;
+  cv.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    e.preventDefault(); cv.setPointerCapture(e.pointerId); down(toFat(e));
+    if (state.tool === 'spray') sprayTimer = setInterval(() => { if (last) { sprayAt(last.x, last.y, 6); dirty = true; } }, 32);
+  });
+  cv.addEventListener('pointermove', e => { if (!last) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (evs.length ? evs : [e]).forEach(ev => move(toFat(ev))); });
+  const end = e => { if (last || start) up(toFat(e)); clearInterval(sprayTimer); };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); } });
+
+  // ── palettes drag by their title bar ──
+  let z = 10;
+  document.querySelectorAll('.win').forEach(w => {
+    const tb = w.querySelector('.tb');
+    tb.addEventListener('pointerdown', e => {
+      e.preventDefault(); tb.setPointerCapture(e.pointerId); w.style.zIndex = ++z;
+      const sx = e.clientX, sy = e.clientY, ox0 = w.offsetLeft, oy0 = w.offsetTop;
+      const mv = ev => { w.style.left = Math.min(S - 60, Math.max(-40, ox0 + (ev.clientX - sx) / k)) + 'px'; w.style.top = Math.min(SH - 30, Math.max(48, oy0 + (ev.clientY - sy) / k)) + 'px'; };
+      const upd = () => { tb.removeEventListener('pointermove', mv); tb.removeEventListener('pointerup', upd); };
+      tb.addEventListener('pointermove', mv); tb.addEventListener('pointerup', upd);
+    });
+  });
+
+  const flush = () => { if (dirty) { cx.putImageData(img, 0, 0); dirty = false; } if (ovDirty) { ox.putImageData(ov, 0, 0); ovDirty = false; } };
+  const loop = () => { flush(); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+
+  // ── the ghost hand: draws a little doodle by itself, then hands over ──
+  let gx = 1240, gy = 640;
+  function place() { ghost.style.transform = `translate(${gx - (ghost.hx || 0)}px, ${gy - (ghost.hy || 0)}px)`; }
+  const demo = { on: false };
+  class Abort extends Error {}
+  const chk = () => { if (!demo.on) throw new Abort(); };
+  const frame = () => new Promise(r => requestAnimationFrame(r));
+  const ease = p => (p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+  const wait = async ms => { if (FAST) return; const t0 = performance.now(); while (performance.now() - t0 < ms) { await frame(); chk(); } };
+  const glide = async (x, y, ms) => {
+    if (FAST) { gx = x; gy = y; place(); return; }
+    const sx = gx, sy = gy, t0 = performance.now(); ms = ms ?? Math.min(820, 220 + Math.hypot(x - sx, y - sy) * .55);
+    for (;;) { await frame(); chk(); const p = Math.min(1, (performance.now() - t0) / ms), e = ease(p); gx = sx + (x - sx) * e; gy = sy + (y - sy) * e; place(); if (p >= 1) break; }
+  };
+  const fatOf = (x, y) => ({ x: Math.floor(x / FAT), y: Math.floor((y - TOP) / FAT) });
+  const stroke = async (pts, speed = 520) => {
+    await glide(pts[0][0], pts[0][1]); chk();
+    ghost.classList.add('down'); down(fatOf(pts[0][0], pts[0][1]));
+    const seg = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), total = seg.reduce((a, b) => a + b, 0);
+    const along = d => { for (let i = 0; i < seg.length; i++) { if (d <= seg[i] || i === seg.length - 1) { const f = seg[i] ? Math.min(1, d / seg[i]) : 1; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; } d -= seg[i]; } return pts[pts.length - 1]; };
+    if (FAST) { for (let d = 6; d < total; d += 6) move(fatOf(...along(d))); }
+    else { const t0 = performance.now(); for (;;) { await frame(); chk(); const d = Math.min(total, (performance.now() - t0) / 1000 * speed); [gx, gy] = along(d); place(); move(fatOf(gx, gy)); if (d >= total) break; } }
+    const lp = pts[pts.length - 1]; move(fatOf(lp[0], lp[1])); up(fatOf(lp[0], lp[1])); ghost.classList.remove('down'); gx = lp[0]; gy = lp[1];
+  };
+  const rel = el => { const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect(); const x = (r.left - s.left) / k, y = (r.top - s.top) / k, w = r.width / k, h = r.height / k; return { x, y, w, h, cx: x + w / 2, cy: y + h / 2 }; };
+  const press = async (el, fn) => {
+    const r = rel(el); await glide(r.cx, r.cy); await wait(80);
+    ghost.classList.add('down'); el.classList.add('press'); fn(); await wait(150);
+    ghost.classList.remove('down'); el.classList.remove('press'); await wait(90);
+  };
+  const tap = async (x, y) => { await glide(x, y); await wait(120); ghost.classList.add('down'); down(fatOf(x, y)); up(fatOf(x, y)); await wait(160); ghost.classList.remove('down'); };
+  const wob = (pts, amp = 3, step = 14) => {
+    const out = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / step));
+      for (let j = 0; j < n; j++) { const t = j / n, jit = j || i ? amp : 0; out.push([x0 + (x1 - x0) * t + (rnd() - .5) * jit, y0 + (y1 - y0) * t + (rnd() - .5) * jit]); }
+    }
+    out.push(pts[pts.length - 1]); return out;
+  };
+  const swirl = (cx0, cy0, r0, r1, turns, n = 40) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, a = t * turns * 6.2832, r = r0 + (r1 - r0) * t; return [cx0 + Math.cos(a) * r * 1.3, cy0 + Math.sin(a) * r]; });
+
+  const T = id => toolsEl.querySelector(`[data-tool="${id}"]`), P = i => patsEl.querySelector(`[data-pat="${i}"]`), C = c => colsEl.querySelector(`[data-col="${c}"]`), Lw = n => lwsEl.querySelector(`[data-lw="${n}"]`);
+  const hint = $('#hint');
+  function showHint() {
+    const w = $('#w-tools'); hint.style.left = w.offsetLeft + 'px'; hint.style.top = (w.offsetTop + w.offsetHeight + 22) + 'px';
+    hint.classList.add(FAST ? 'still' : 'on');
+  }
+  async function runDemo() {
+    demo.on = true;
+    const name = rel($('.name')), cta = rel($('#cta'));
+    try {
+      if (!FAST) { place(); ghost.classList.add('on'); await wait(450); }
+      // 1. a chunky ">_" with the brush, on the right
+      await press(T('brush'), () => selectTool('brush'));
+      await stroke(wob([[1118, 150], [1200, 204], [1118, 258]], 4), 430);
+      await stroke(wob([[1218, 258], [1300, 258]], 3), 430);
+      // 2. dotted spray clouds puffing out of it, and one bottom left
+      await press(T('spray'), () => selectTool('spray'));
+      await press(P(2), () => selectPat(2));
+      await press(C('forest'), () => selectCol('forest'));
+      await stroke(swirl(1334, 128, 6, 26, 1.6), 260);
+      await press(P(3), () => selectPat(3));
+      await stroke(swirl(256, 600, 4, 36, 2.2, 56), 280);
+      // 3. a rectangle filled with bricks
+      await press(T('rect'), () => selectTool('rect'));
+      await press(C('ink'), () => selectCol('ink'));
+      await stroke([[1098, 402], [1332, 552]], 560);
+      await press(T('bucket'), () => selectTool('bucket'));
+      await press(P(8), () => selectPat(8));
+      await press(C('pinkd'), () => selectCol('pinkd'));
+      await tap(1214, 476);
+      // 4. a sun with the ellipse and line tools, top left
+      await press(T('ellipse'), () => selectTool('ellipse'));
+      await stroke([[246, 150], [342, 246]], 420);
+      await press(T('line'), () => selectTool('line'));
+      for (let i = 0; i < 8; i++) {
+        const a = i / 8 * 6.2832 + .2, c0 = 294, c1 = 198;
+        await stroke([[c0 + Math.cos(a) * 64, c1 + Math.sin(a) * 64], [c0 + Math.cos(a) * 86, c1 + Math.sin(a) * 86]], 700);
+      }
+      // 5. a wobbly pencil underline under the name
+      await press(T('pencil'), () => selectTool('pencil'));
+      const uy = name.y + name.h + 4, pts = [];
+      for (let x = name.x + 20; x <= name.x + name.w - 20; x += 12) pts.push([x, uy + Math.sin((x - name.x) / 26) * 3 + (rnd() - .5) * 2]);
+      await stroke(pts, 680);
+      await stroke(pts.slice().reverse().map(([x, y]) => [x + (rnd() - .5) * 3, y + 4 + (rnd() - .5) * 2]), 760);
+      // 6. an arrow pointing at the projects button
+      await press(T('line'), () => selectTool('line'));
+      const tip = [cta.x - 26, cta.cy], from = [300, 676 - 40];
+      await stroke([from, tip], 640);
+      const dir = Math.atan2(tip[1] - from[1], tip[0] - from[0]);
+      for (const s of [-1, 1]) await stroke([tip, [tip[0] - Math.cos(dir + s * .55) * 30, tip[1] - Math.sin(dir + s * .55) * 30]], 500);
+      // hand over
+      await press(T('pencil'), () => selectTool('pencil'));
+      await press(Lw(2), () => selectLw(2));
+      await press(C('ink'), () => selectCol('ink'));
+      showHint();
+      await glide(rel(hint).x + rel(hint).w + 30, rel(hint).cy + 6);
+      await wait(900);
+      ghost.classList.remove('on');
+    } catch (e) { if (!(e instanceof Abort)) throw e; }
+    demo.on = false;
+    flush();
+  }
+  const stopDemo = () => {
+    if (!demo.on) { hint.classList.remove('on', 'still'); return; }
+    demo.on = false; ghost.classList.remove('on', 'down'); hint.classList.remove('on', 'still');
+    ov.data.fill(0); ovDirty = true; last = null; start = null;
+    toolsEl.querySelectorAll('.press').forEach(b => b.classList.remove('press'));
+  };
+  stage.addEventListener('pointerdown', e => { if (e.isTrusted) stopDemo(); }, true);
+
+  const pw = $('#w-pat'); pw.style.left = Math.round((S - pw.offsetWidth) / 2) + 'px';
+  selectTool('pencil'); selectLw(2); selectPat(0); selectCol('ink');
+  const go = () => (FAST ? runDemo() : setTimeout(runDemo, 700));
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+})();
+</script>
+</body></html>
