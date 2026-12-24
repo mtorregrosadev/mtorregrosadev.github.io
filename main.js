@@ -65,7 +65,13 @@
       "proj-aria-access": "Private beta · MultiTarget users",
       "proj-nearhere-card": "My first big project, written by hand from scratch: a Python and Flet app that uses AI to find sustainable places near you.",
       "proj-nearhere-desc": "My first big project, and the first app I wrote by hand from scratch. Near Here is a mobile app in Python and Flet that uses AI to help you discover sustainable places nearby. I built it as my High School Research Project (2024–2025).",
-      "cert-english": "English B2.2"
+      "cert-english": "English B2.2",
+      "pc-open": "Open the project on the screen", "pc-menu-file": "File", "pc-menu-edit": "Edit",
+      "pc-menu-view": "View", "pc-menu-special": "Special", "pc-empty-trash": "Empty Trash",
+      "pc-restart": "Restart", "pc-shutdown": "Shut Down", "pc-trash": "Trash",
+      "pc-hello": "hello!", "pc-welcome": "Welcome", "pc-loading": "loading projects...",
+      "pc-cap-aria": "voice tutor with a whiteboard", "pc-cap-multitarget": "grades and alerts", "pc-cap-alvolant": "buses in real time",
+      "pc-cap-rodinguer": "3D car from a video", "pc-cap-near-here": "sustainable places nearby"
     },
     es: {
       "nav-about": "Sobre mí", "nav-skills": "Habilidades", "nav-experience": "Experiencia",
@@ -127,7 +133,13 @@
       "proj-aria-access": "Beta privada · usuarios de MultiTarget",
       "proj-nearhere-card": "Mi primer gran proyecto, programado a mano desde cero: una app en Python y Flet que usa IA para encontrar lugares sostenibles cerca de ti.",
       "proj-nearhere-desc": "Mi primer gran proyecto y la primera app que programé a mano desde cero. Near Here es una app móvil en Python y Flet que usa IA para ayudarte a descubrir lugares sostenibles cercanos. La desarrollé como Trabajo de Investigación de Bachillerato (2024–2025).",
-      "cert-english": "Inglés B2.2"
+      "cert-english": "Inglés B2.2",
+      "pc-open": "Abre el proyecto de la pantalla", "pc-menu-file": "Archivo", "pc-menu-edit": "Edición",
+      "pc-menu-view": "Ver", "pc-menu-special": "Especial", "pc-empty-trash": "Vaciar papelera",
+      "pc-restart": "Reiniciar", "pc-shutdown": "Apagar", "pc-trash": "Papelera",
+      "pc-hello": "¡hola!", "pc-welcome": "Bienvenido/a", "pc-loading": "cargando proyectos...",
+      "pc-cap-aria": "tutora de voz con pizarra", "pc-cap-multitarget": "notas y avisos", "pc-cap-alvolant": "buses en tiempo real",
+      "pc-cap-rodinguer": "coche 3D desde un vídeo", "pc-cap-near-here": "sitios sostenibles cerca"
     },
     ca: {
       "nav-about": "Sobre mi", "nav-skills": "Habilitats", "nav-experience": "Experiència",
@@ -189,7 +201,13 @@
       "proj-aria-access": "Beta privada · usuaris de MultiTarget",
       "proj-nearhere-card": "El meu primer gran projecte, programat a mà des de zero: una app en Python i Flet que fa servir IA per trobar llocs sostenibles a prop teu.",
       "proj-nearhere-desc": "El meu primer gran projecte i la primera app que vaig programar a mà des de zero. Near Here és una app mòbil en Python i Flet que fa servir IA per ajudar-te a descobrir llocs sostenibles a prop. La vaig desenvolupar com a Treball de Recerca de Batxillerat (2024–2025).",
-      "cert-english": "Anglès B2.2"
+      "cert-english": "Anglès B2.2",
+      "pc-open": "Obre el projecte de la pantalla", "pc-menu-file": "Fitxer", "pc-menu-edit": "Edita",
+      "pc-menu-view": "Mostra", "pc-menu-special": "Especial", "pc-empty-trash": "Neteja la paperera",
+      "pc-restart": "Reinicia", "pc-shutdown": "Apaga", "pc-trash": "Paperera",
+      "pc-hello": "hola!", "pc-welcome": "Benvingut/da", "pc-loading": "carregant projectes...",
+      "pc-cap-aria": "tutora de veu amb pissarra", "pc-cap-multitarget": "notes i avisos", "pc-cap-alvolant": "busos en temps real",
+      "pc-cap-rodinguer": "cotxe 3D des d'un vídeo", "pc-cap-near-here": "llocs sostenibles a prop"
     }
   };
 
@@ -229,6 +247,8 @@
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === lang);
     });
+    // read by computer.js for the text it draws on the hero screen
+    window.siteText = key => (T[lang] || T.en || {})[key];
     document.documentElement.setAttribute('lang', lang);
     try { localStorage.setItem('mt_lang', lang); } catch (_) {}
   }

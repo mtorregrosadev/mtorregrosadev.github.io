@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261202-12" />
+  <link rel="stylesheet" href="styles.css?v=20261225-1" />
 </head>
 <body>
 
@@ -47,16 +47,31 @@
        HERO
   ══════════════════════════════════════════════════════════════════ -->
   <section id="hero" aria-label="Introduction">
-    <p class="hero-eyebrow" data-i18n="hero-eyebrow"></p>
-    <div class="hero-mark" aria-hidden="true"><svg class="brand-mark hero-mark-svg" viewBox="0 0 8 5" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1" fill="currentColor"/><rect x="1" y="1" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="1" height="1" fill="currentColor"/><rect x="1" y="3" width="1" height="1" fill="currentColor"/><rect x="0" y="4" width="1" height="1" fill="currentColor"/><rect class="mark-cursor" x="3" y="4" width="1" height="1" fill="currentColor"/><rect class="mark-cursor" x="4" y="4" width="1" height="1" fill="currentColor"/><rect class="mark-cursor" x="5" y="4" width="1" height="1" fill="currentColor"/><rect class="mark-cursor" x="6" y="4" width="1" height="1" fill="currentColor"/></svg></div>
-    <h1 class="hero-name">Marc <span class="hero-name-accent">Lumbreras</span></h1>
-    <p class="hero-role" data-i18n="hero-role"></p>
-    <p class="hero-tagline" data-i18n="hero-tagline"></p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn-pixel" data-i18n="hero-cta-work"></a>
-      <a href="#contact"  class="btn-pixel outline" data-i18n="hero-cta-contact"></a>
+    <div class="hero-copy">
+      <p class="hero-eyebrow" data-i18n="hero-eyebrow"></p>
+      <h1 class="hero-name">Marc <span class="hero-name-accent">Lumbreras</span></h1>
+      <p class="hero-role" data-i18n="hero-role"></p>
+      <p class="hero-tagline" data-i18n="hero-tagline"></p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-pixel" data-i18n="hero-cta-work"></a>
+        <a href="#contact"  class="btn-pixel outline" data-i18n="hero-cta-contact"></a>
+      </div>
+      <p class="hero-terminal"><span data-i18n="hero-terminal"></span><span class="h-cursor"></span></p>
     </div>
-    <p class="hero-terminal"><span data-i18n="hero-terminal"></span><span class="h-cursor"></span></p>
+    <div class="pc" id="pc">
+      <div class="pc-body">
+        <div class="pc-bezel"><div class="pc-screen" role="button" tabindex="0"><canvas width="394" height="284"></canvas></div></div>
+        <div class="pc-front" aria-hidden="true">
+          <span class="pc-badge"><svg viewBox="0 0 8 5" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1" fill="currentColor"/><rect x="1" y="1" width="1" height="1" fill="currentColor"/><rect x="2" y="2" width="1" height="1" fill="currentColor"/><rect x="1" y="3" width="1" height="1" fill="currentColor"/><rect x="0" y="4" width="1" height="1" fill="currentColor"/><rect x="3" y="4" width="1" height="1" fill="currentColor"/><rect x="4" y="4" width="1" height="1" fill="currentColor"/><rect x="5" y="4" width="1" height="1" fill="currentColor"/><rect x="6" y="4" width="1" height="1" fill="currentColor"/></svg></span>
+          <span class="pc-grille"></span>
+          <span class="pc-led"></span>
+          <span class="pc-slot"></span><span class="pc-notch"></span>
+        </div>
+      </div>
+      <div class="pc-base" aria-hidden="true"></div>
+      <svg class="pc-cable" width="520" height="580" viewBox="0 0 520 580" aria-hidden="true"><path d="M435 512 C 435 476, 494 502, 510 464 S 494 386, 472 368" fill="none" stroke="#14291D" stroke-width="4" stroke-linecap="round"/></svg>
+      <div class="pc-mouse" aria-hidden="true"></div>
+    </div>
   </section>
 
   <hr class="section-sep" />
@@ -937,6 +952,7 @@
   <img src="" alt="Fullscreen view" id="lightbox-img" class="lightbox-img" />
 </div>
 
-<script src="main.js?v=20261202-2" defer></script>
+<script src="main.js?v=20261225-1" defer></script>
+<script src="computer.js?v=20261225-1" defer></script>
 </body>
 </html>
