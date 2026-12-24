@@ -905,21 +905,32 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 4%;
   padding: 18px;
   aspect-ratio: 4 / 3;
-  background: #e7e1d5;
+  background: radial-gradient(120% 90% at 50% 40%, #f4ece6 0%, #e7e1d5 70%);
 }
+/* Each frame keeps the screen's own proportions, so nothing is stretched;
+   the middle phone stands a little taller, in front. */
 .project-phone-shot {
   display: block;
-  flex: 0 1 30%;
+  flex: none;
+  height: 84%;
+  width: auto;
+  aspect-ratio: 520 / 1126;
+  box-sizing: content-box;
   min-width: 0;
-  width: 30%;
-  max-height: 100%;
-  object-fit: contain;
-  border: 3px solid #252b25;
-  border-radius: 12px;
-  box-shadow: 3px 5px 10px #252b2526;
+  object-fit: cover;
+  border: 1px solid #252b2566;
+  border-radius: 13% / 6%;
+  background: #f4ece6;
+  box-shadow: 0 6px 16px #252b2529;
+}
+.project-phone-shot:nth-child(2) {
+  height: 96%;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 12px 26px #252b2538;
 }
 .project-preview-aria { aspect-ratio: 4 / 3; }
 .project-preview-aria .project-screenshot { object-fit: contain; background: #f4f2ee; }
